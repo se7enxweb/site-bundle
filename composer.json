@@ -49,7 +49,8 @@
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpstan/phpstan-doctrine": "^2.0",
-        "monolog/monolog": "^3.10"
+        "monolog/monolog": "^3.10",
+        "se7enxweb/rest": "^5.0.11.0"
     },
     "replace": {
         "netgen/site-bundle": "*"
