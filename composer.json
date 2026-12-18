@@ -72,7 +72,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-5.0.x": "5.0.x-dev"
+            "dev-5.1.x": "5.1.x-dev"
         }
     }
 }
