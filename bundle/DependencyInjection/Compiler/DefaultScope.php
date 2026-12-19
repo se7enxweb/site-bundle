@@ -8,7 +8,6 @@ use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 
 use function constant;
 use function defined;
-use function is_string;
 
 /**
  * Name of the "default" configuration scope, for the compiler passes of this bundle.
@@ -32,7 +31,7 @@ final class DefaultScope
         foreach (self::SOURCES as $source) {
             if (defined($source)) {
                 // The scope constants of every supported core are strings.
-                return (string) constant($source);
+                return constant($source);
             }
         }
 

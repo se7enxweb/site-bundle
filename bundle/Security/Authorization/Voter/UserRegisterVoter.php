@@ -21,6 +21,9 @@ final class UserRegisterVoter implements VoterInterface
         private RequestStack $requestStack,
     ) {}
 
+    /**
+     * @param array<mixed> $attributes
+     */
     public function vote(TokenInterface $token, mixed $subject, array $attributes): int
     {
         foreach ($attributes as $attribute) {
