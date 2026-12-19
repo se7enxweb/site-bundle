@@ -13,6 +13,7 @@ class ItemList
      */
     private array $items;
     private int $depth = 1;
+
     /**
      * @param mixed[] $items
      */

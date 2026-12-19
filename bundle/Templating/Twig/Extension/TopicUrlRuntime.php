@@ -11,6 +11,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 final class TopicUrlRuntime
 {
     private UrlGenerator $topicUrlGenerator;
+
     public function __construct(UrlGenerator $topicUrlGenerator)
     {
         $this->topicUrlGenerator = $topicUrlGenerator;
@@ -26,9 +27,9 @@ final class TopicUrlRuntime
         return $this->topicUrlGenerator->generate(
             $tag,
             $parameters,
-            $relative ?
-                UrlGeneratorInterface::RELATIVE_PATH :
-                UrlGeneratorInterface::ABSOLUTE_PATH,
+            $relative
+                ? UrlGeneratorInterface::RELATIVE_PATH
+                : UrlGeneratorInterface::ABSOLUTE_PATH,
         );
     }
 
@@ -42,9 +43,9 @@ final class TopicUrlRuntime
         return $this->topicUrlGenerator->generate(
             $tag,
             $parameters,
-            $schemeRelative ?
-                UrlGeneratorInterface::NETWORK_PATH :
-                UrlGeneratorInterface::ABSOLUTE_URL,
+            $schemeRelative
+                ? UrlGeneratorInterface::NETWORK_PATH
+                : UrlGeneratorInterface::ABSOLUTE_URL,
         );
     }
 }

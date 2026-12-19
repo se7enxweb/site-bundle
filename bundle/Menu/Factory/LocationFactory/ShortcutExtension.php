@@ -19,8 +19,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 use function is_int;
 use function is_string;
+use function mb_strlen;
 use function sprintf;
-use function str_starts_with;
+use function strncmp;
 
 final class ShortcutExtension implements ExtensionInterface
 {
@@ -28,6 +29,7 @@ final class ShortcutExtension implements ExtensionInterface
     private RequestStack $requestStack;
     private LoadService $loadService;
     private ?LoggerInterface $logger = null;
+
     public function __construct(UrlGeneratorInterface $urlGenerator, RequestStack $requestStack, LoadService $loadService, ?LoggerInterface $logger = null)
     {
         $this->urlGenerator = $urlGenerator;
@@ -86,7 +88,7 @@ final class ShortcutExtension implements ExtensionInterface
     private function buildItemFromUrl(ItemInterface $item, EnhancedLinkValue $link, Content $content): void
     {
         $uri = $link->reference ?? '';
-        if (strncmp($uri, 'http', strlen('http')) !== 0) {
+        if (strncmp($uri, 'http', mb_strlen('http')) !== 0) {
             $request = $this->requestStack->getMainRequest();
             if (!$request instanceof Request) {
                 return;

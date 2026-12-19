@@ -19,6 +19,7 @@ final class BackgroundColorPlugin extends Plugin
      * @var array<string, string>
      */
     private array $colors;
+
     /**
      * The list of colors available. Keys should be identifiers, while values
      * should be human readable names of the colors.

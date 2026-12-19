@@ -24,13 +24,14 @@ final class SearchQueryType extends OptionsResolverBasedQueryType
 {
     private Site $site;
     private ConfigResolverInterface $configResolver;
+
     public function __construct(Site $site, ConfigResolverInterface $configResolver)
     {
-        /**
+        /*
          * @readonly
          */
         $this->site = $site;
-        /**
+        /*
          * @readonly
          */
         $this->configResolver = $configResolver;

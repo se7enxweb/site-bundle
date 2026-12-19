@@ -21,10 +21,12 @@ use function is_callable;
 final class DebugProcessor implements DebugLoggerInterface
 {
     private DebugLoggerInterface $innerProcessor;
+
     /**
      * @var string[]
      */
     private array $excludedChannels = ['event', 'doctrine'];
+
     /**
      * @param string[] $excludedChannels
      */

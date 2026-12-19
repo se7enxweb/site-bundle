@@ -59,11 +59,11 @@ abstract class BaseMultiprocessCommand extends Command
         ?LoggerInterface $logger = null,
         ?string $phpPath = null
     ) {
-        /**
+        /*
          * @readonly
          */
         $this->projectDir = $projectDir;
-        /**
+        /*
          * @readonly
          */
         $this->logger = $logger;

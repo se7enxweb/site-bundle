@@ -17,6 +17,7 @@ final class SetContainerPlugin extends Plugin
      * @var array<string, string>
      */
     private array $sizes;
+
     /**
      * The list of sizes available. Keys should be identifiers, while values
      * should be human readable names of the sizes.

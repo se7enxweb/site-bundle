@@ -14,9 +14,10 @@ use function trim;
 final class Search extends Controller
 {
     private SuggestionResolver $suggestionResolver;
+
     public function __construct(SuggestionResolver $suggestionResolver)
     {
-        /**
+        /*
          * @readonly
          */
         $this->suggestionResolver = $suggestionResolver;

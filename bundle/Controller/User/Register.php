@@ -29,6 +29,7 @@ final class Register extends Controller
     private EventDispatcherInterface $eventDispatcher;
     private Repository $repository;
     private ConfigResolverInterface $configResolver;
+
     public function __construct(UserService $userService, ContentTypeService $contentTypeService, EventDispatcherInterface $eventDispatcher, Repository $repository, ConfigResolverInterface $configResolver)
     {
         $this->userService = $userService;

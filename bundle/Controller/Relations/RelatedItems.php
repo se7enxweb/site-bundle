@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class RelatedItems extends Controller
 {
     private LocationRelationResolverInterface $locationResolver;
+
     public function __construct(LocationRelationResolverInterface $locationResolver)
     {
         $this->locationResolver = $locationResolver;

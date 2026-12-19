@@ -13,7 +13,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: docker://oskarstark/php-cs-fixer-ga
+      - uses: actions/checkout@v4
+      # Run on the lowest supported PHP version: on a newer runtime the fixer
+      # rewrites code to functions and syntax this branch cannot use
+      # (mb_trim() needs PHP 8.4, trailing commas in parameter lists PHP 8.0).
+      - uses: shivammathur/setup-php@v2
         with:
-          args: --diff --dry-run
+          php-version: '7.4'
+          coverage: none
+          tools: php-cs-fixer
+
+      - run: php-cs-fixer fix --diff --dry-run

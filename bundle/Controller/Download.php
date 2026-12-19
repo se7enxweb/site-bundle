@@ -28,6 +28,7 @@ final class Download extends Controller
     private TranslatorInterface $translator;
     private EventDispatcherInterface $dispatcher;
     private ConfigResolverInterface $configResolver;
+
     /**
      * @var string[]
      */
@@ -59,11 +60,12 @@ final class Download extends Controller
      *
      * Dispatch \Netgen\Bundle\SiteBundle\Event\SiteEvents::CONTENT_DOWNLOAD only once
      *
-     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException If file or image does not exist
-     * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException If content has all of its locations hidden
      * @param int|string $contentId
      * @param int|string $fieldId
      * @param bool|string|null $isInline
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException If file or image does not exist
+     * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException If content has all of its locations hidden
      */
     public function __invoke(Request $request, $contentId, $fieldId, $isInline = null): BinaryStreamResponse
     {
@@ -98,7 +100,7 @@ final class Download extends Controller
             throw $this->createAccessDeniedException();
         }
 
-        if ($binaryFieldValue instanceof BinaryBaseValue) {
+        if ($binaryFieldValue instanceof BinaryBaseValue && $binaryFieldValue->id !== null) {
             $ioService = $this->ioFileService;
             $binaryFile = $this->ioFileService->loadBinaryFile($binaryFieldValue->id);
         } elseif ($binaryFieldValue instanceof ImageValue) {
@@ -112,8 +114,8 @@ final class Download extends Controller
 
         $response = new BinaryStreamResponse($binaryFile, $ioService);
         $response->setContentDisposition(
-            (bool) $isInline ? ResponseHeaderBag::DISPOSITION_INLINE :
-            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+            (bool) $isInline ? ResponseHeaderBag::DISPOSITION_INLINE
+            : ResponseHeaderBag::DISPOSITION_ATTACHMENT,
             str_replace(['/', '\\'], '', $binaryFieldValue->fileName ?? ''),
             'file',
         );

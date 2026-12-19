@@ -13,14 +13,16 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
+use function mb_strlen;
 use function sprintf;
-use function str_starts_with;
+use function strncmp;
 use function trim;
 
 final class RedirectHelper
 {
     private UrlGeneratorInterface $urlGenerator;
     private Site $site;
+
     public function __construct(UrlGeneratorInterface $urlGenerator, Site $site)
     {
         $this->urlGenerator = $urlGenerator;
@@ -53,7 +55,7 @@ final class RedirectHelper
             }
         } elseif ($externalRedirectValue instanceof UrlValue && !$content->getField('external_redirect')->isEmpty()) {
             $externalRedirectLink = $externalRedirectValue->link ?? '';
-            if (strncmp($externalRedirectLink, 'http', strlen('http')) === 0) {
+            if (strncmp($externalRedirectLink, 'http', mb_strlen('http')) === 0) {
                 return new RedirectResponse($externalRedirectLink, Response::HTTP_MOVED_PERMANENTLY);
             }
 

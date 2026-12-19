@@ -22,9 +22,9 @@ use function is_numeric;
 
 final class MoveContentTypeCommand extends Command
 {
+    protected static $defaultDescription = 'Assigns content type(s) to a single content type group';
     private Repository $repository;
     private ContentTypeService $contentTypeService;
-    protected static $defaultDescription = 'Assigns content type(s) to a single content type group';
 
     private SymfonyStyle $style;
 
@@ -119,7 +119,7 @@ final class MoveContentTypeCommand extends Command
     {
         try {
             $this->repository->sudo(
-                function () use ($newContentTypeGroup, $contentType) {
+                function () use ($newContentTypeGroup, $contentType): void {
                     $this->contentTypeService->assignContentTypeGroup($contentType, $newContentTypeGroup);
                 },
             );
@@ -133,7 +133,7 @@ final class MoveContentTypeCommand extends Command
             }
 
             $this->repository->sudo(
-                function () use ($contentType, $contentTypeGroup) {
+                function () use ($contentType, $contentTypeGroup): void {
                     $this->contentTypeService->unassignContentTypeGroup($contentType, $contentTypeGroup);
                 },
             );

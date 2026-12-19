@@ -17,6 +17,7 @@ final class CreationDateEventListener implements EventSubscriberInterface
 {
     private ConfigResolverInterface $configResolver;
     private ContentService $contentService;
+
     public function __construct(ConfigResolverInterface $configResolver, ContentService $contentService)
     {
         $this->configResolver = $configResolver;
