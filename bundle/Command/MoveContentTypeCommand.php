@@ -115,7 +115,7 @@ final class MoveContentTypeCommand extends Command
     {
         try {
             $this->repository->sudo(
-                function () use ($newContentTypeGroup, $contentType) {
+                function () use ($newContentTypeGroup, $contentType): void {
                     $this->contentTypeService->assignContentTypeGroup($contentType, $newContentTypeGroup);
                 },
             );
@@ -129,7 +129,7 @@ final class MoveContentTypeCommand extends Command
             }
 
             $this->repository->sudo(
-                function () use ($contentType, $contentTypeGroup) {
+                function () use ($contentType, $contentTypeGroup): void {
                     $this->contentTypeService->unassignContentTypeGroup($contentType, $contentTypeGroup);
                 },
             );

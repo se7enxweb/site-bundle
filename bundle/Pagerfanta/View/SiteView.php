@@ -26,7 +26,10 @@ class SiteView implements ViewInterface
 
     private int $endPage;
 
-    public function __construct(private Environment $twig, private ConfigResolverInterface $configResolver) {}
+    public function __construct(
+        private Environment $twig,
+        private ConfigResolverInterface $configResolver,
+    ) {}
 
     /**
      * Returns the canonical name.

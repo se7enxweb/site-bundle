@@ -1,0 +1,271 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^PHPDoc tag @var with type array\<Symfony\\Component\\Process\\Process\|null\> is not subtype of type list\<null\>\.$#'
+			identifier: varTag.type
+			count: 1
+			path: bundle/Command/BaseMultiprocessCommand.php
+
+		-
+			message: '#^Offset ''dbname'' might not exist on array\{application_name\?\: string, charset\?\: string, dbname\?\: string, defaultTableOptions\?\: array\<string, mixed\>, default_dbname\?\: string, driver\?\: ''ibm_db2''\|''mysqli''\|''oci8''\|''pdo_mysql''\|''pdo_oci''\|''pdo_pgsql''\|''pdo_sqlite''\|''pdo_sqlsrv''\|''pgsql''\|''sqlite3''\|''sqlsrv'', driverClass\?\: class\-string\<Doctrine\\DBAL\\Driver\>, driverOptions\?\: array\<mixed\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/Command/DumpDatabaseCommand.php
+
+		-
+			message: '#^Offset ''host'' might not exist on array\{application_name\?\: string, charset\?\: string, dbname\?\: string, defaultTableOptions\?\: array\<string, mixed\>, default_dbname\?\: string, driver\?\: ''ibm_db2''\|''mysqli''\|''oci8''\|''pdo_mysql''\|''pdo_oci''\|''pdo_pgsql''\|''pdo_sqlite''\|''pdo_sqlsrv''\|''pgsql''\|''sqlite3''\|''sqlsrv'', driverClass\?\: class\-string\<Doctrine\\DBAL\\Driver\>, driverOptions\?\: array\<mixed\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/Command/DumpDatabaseCommand.php
+
+		-
+			message: '#^Offset ''password'' might not exist on array\{application_name\?\: string, charset\?\: string, dbname\?\: string, defaultTableOptions\?\: array\<string, mixed\>, default_dbname\?\: string, driver\?\: ''ibm_db2''\|''mysqli''\|''oci8''\|''pdo_mysql''\|''pdo_oci''\|''pdo_pgsql''\|''pdo_sqlite''\|''pdo_sqlsrv''\|''pgsql''\|''sqlite3''\|''sqlsrv'', driverClass\?\: class\-string\<Doctrine\\DBAL\\Driver\>, driverOptions\?\: array\<mixed\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/Command/DumpDatabaseCommand.php
+
+		-
+			message: '#^Offset ''user'' might not exist on array\{application_name\?\: string, charset\?\: string, dbname\?\: string, defaultTableOptions\?\: array\<string, mixed\>, default_dbname\?\: string, driver\?\: ''ibm_db2''\|''mysqli''\|''oci8''\|''pdo_mysql''\|''pdo_oci''\|''pdo_pgsql''\|''pdo_sqlite''\|''pdo_sqlsrv''\|''pgsql''\|''sqlite3''\|''sqlsrv'', driverClass\?\: class\-string\<Doctrine\\DBAL\\Driver\>, driverOptions\?\: array\<mixed\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/Command/DumpDatabaseCommand.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: bundle/Command/GenerateImageVariationsCommand.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$searchHits contains generic class Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Search\\SearchHit but does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/Command/GenerateImageVariationsCommand.php
+
+		-
+			message: '#^PHPDoc tag @var with type array\<Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Search\\SearchHit\> is not subtype of type list\<Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Search\\SearchHit\<Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Content\>\>\.$#'
+			identifier: varTag.type
+			count: 1
+			path: bundle/Command/GenerateImageVariationsCommand.php
+
+		-
+			message: '#^Access to undefined constant Netgen\\Layouts\\API\\Values\\Value\:\:STATUS_PUBLISHED\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\LayoutResolver\\Rule\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\LayoutResolver\\Rule\:\:getLayout\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\Layout\\Layout\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Block\\BlockType\\BlockType\:\:getDefaultParameters\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Block\\BlockType\\BlockType\:\:getDefinition\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\ParameterDefinition\:\:getType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\ParameterDefinitionCollectionInterface\:\:getParameterDefinitions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Call to static method fromString\(\) on an unknown class Ramsey\\Uuid\\Uuid\.$#'
+			identifier: class.notFound
+			count: 2
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Cannot call method fetchAllAssociative\(\) on Doctrine\\DBAL\\Result\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: bundle/Command/GenerateShowcaseCommand.php
+
+		-
+			message: '#^Property Netgen\\Bundle\\SiteBundle\\Command\\MoveContentTypeCommand\:\:\$defaultDescription has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: bundle/Command/MoveContentTypeCommand.php
+
+		-
+			message: '#^Call to function array_filter\(\) requires parameter \#2 to be passed to avoid loose comparison semantics\.$#'
+			identifier: arrayFilter.strict
+			count: 1
+			path: bundle/Command/TagContentByTypesCommand.php
+
+		-
+			message: '#^Property Netgen\\Bundle\\SiteBundle\\Command\\UpdateContentAlwaysAvailableCommand\:\:\$defaultDescription has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: bundle/Command/UpdateContentAlwaysAvailableCommand.php
+
+		-
+			message: '#^Access to protected property Ibexa\\Contracts\\ContentForms\\Data\\Content\\FieldData\:\:\$fieldDefinition\.$#'
+			identifier: property.protected
+			count: 1
+			path: bundle/ContentForms/FieldType/Mapper/BinaryFileFormMapper.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\ContentForms\\FieldType\\Mapper\\BinaryFileFormMapper\:\:mapFieldValueForm\(\) has parameter \$fieldForm with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/ContentForms/FieldType/Mapper/BinaryFileFormMapper.php
+
+		-
+			message: '#^Parameter \#1 \$binaryFileId of method Ibexa\\Core\\IO\\IOServiceInterface\:\:loadBinaryFile\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: bundle/Controller/Download.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\Controller\\User\\ActivationForm\:\:createActivationForm\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/Controller/User/ActivationForm.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\Controller\\User\\ForgotPassword\:\:createForgotPasswordForm\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/Controller/User/ForgotPassword.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\Controller\\User\\ResetPassword\:\:createResetPasswordForm\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/Controller/User/ResetPassword.php
+
+		-
+			message: '#^Cannot access property \$value on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Query\\CriterionInterface\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: bundle/Core/Search/SuggestionResolver.php
+
+		-
+			message: '#^Access to property \$channel on an unknown class Monolog\\LogRecord\.$#'
+			identifier: class.notFound
+			count: 1
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^Class Monolog\\LogRecord not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\Debug\\DebugProcessor\:\:__invoke\(\) has invalid return type Monolog\\LogRecord\.$#'
+			identifier: class.notFound
+			count: 2
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\Debug\\DebugProcessor\:\:getLogs\(\) should return array\<string\> but returns array\<array\<string, array\<string, mixed\>\|int\|string\|null\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^Parameter \$record of method Netgen\\Bundle\\SiteBundle\\Debug\\DebugProcessor\:\:__invoke\(\) has invalid type Monolog\\LogRecord\.$#'
+			identifier: class.notFound
+			count: 2
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^Return type \(array\<string\>\) of method Netgen\\Bundle\\SiteBundle\\Debug\\DebugProcessor\:\:getLogs\(\) should be compatible with return type \(array\<array\{channel\: string\|null, context\: array\<string, mixed\>, message\: string, priority\: int, priorityName\: string, timestamp\: int, timestamp_rfc3339\: string\}\>\) of method Symfony\\Component\\HttpKernel\\Log\\DebugLoggerInterface\:\:getLogs\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: bundle/Debug/DebugProcessor.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$form contains generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/EventListener/HoneypotEventListener.php
+
+		-
+			message: '#^Class Netgen\\Bundle\\SiteBundle\\InfoCollection\\Form\\Type\\HoneypotType extends generic class Symfony\\Component\\Form\\AbstractType but does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/InfoCollection/Form/Type/HoneypotType.php
+
+		-
+			message: '#^Access to protected property Ibexa\\Contracts\\ContentForms\\Data\\Content\\FieldData\:\:\$fieldDefinition\.$#'
+			identifier: property.protected
+			count: 1
+			path: bundle/InfoCollection/NewsletterService.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:getValue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Layouts/Block/Plugin/BackgroundImagePlugin.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:isEmpty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: bundle/Layouts/Block/Plugin/BackgroundImagePlugin.php
+
+		-
+			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:getValue\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: bundle/Layouts/Query/ContentByTopicHandler.php
+
+		-
+			message: '#^Method Netgen\\Bundle\\SiteBundle\\NetgenSiteBundle\:\:getContainerExtension\(\) should return Symfony\\Component\\DependencyInjection\\Extension\\ExtensionInterface but returns Symfony\\Component\\DependencyInjection\\Extension\\ExtensionInterface\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: bundle/NetgenSiteBundle.php
+
+		-
+			message: '#^Property Netgen\\Bundle\\SiteBundle\\Pagerfanta\\View\\SiteView\:\:\$pagerfanta with generic interface Pagerfanta\\PagerfantaInterface does not specify its types\: T$#'
+			identifier: missingType.generics
+			count: 1
+			path: bundle/Pagerfanta/View/SiteView.php
+
+		-
+			message: '#^Offset 1 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/RichText/Converter/Link.php
+
+		-
+			message: '#^Offset 2 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/RichText/Converter/Link.php
+
+		-
+			message: '#^Offset 3 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: bundle/RichText/Converter/Link.php
