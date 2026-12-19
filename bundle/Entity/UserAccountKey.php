@@ -19,6 +19,7 @@ class UserAccountKey
 
     /**
      * Get ID.
+     *
      * @return int|string
      */
     public function getId()

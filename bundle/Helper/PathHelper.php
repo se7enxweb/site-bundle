@@ -21,6 +21,7 @@ final class PathHelper
     private LoadService $loadService;
     private ConfigResolverInterface $configResolver;
     private UrlGeneratorInterface $urlGenerator;
+
     public function __construct(LoadService $loadService, ConfigResolverInterface $configResolver, UrlGeneratorInterface $urlGenerator)
     {
         $this->loadService = $loadService;
@@ -94,15 +95,15 @@ final class PathHelper
 
             $pathArray[] = [
                 'text' => $itemName,
-                'url' => !$disableItemUrl && $location->id !== $locationId ?
-                    $this->urlGenerator->generate(
+                'url' => !$disableItemUrl && $location->id !== $locationId
+                    ? $this->urlGenerator->generate(
                         '',
                         [RouteObjectInterface::ROUTE_OBJECT => $location],
-                        $options['absolute_url'] ?
-                            UrlGeneratorInterface::ABSOLUTE_URL :
-                            UrlGeneratorInterface::ABSOLUTE_PATH,
-                    ) :
-                    false,
+                        $options['absolute_url']
+                            ? UrlGeneratorInterface::ABSOLUTE_URL
+                            : UrlGeneratorInterface::ABSOLUTE_PATH,
+                    )
+                    : false,
                 'location' => $location,
             ];
         }

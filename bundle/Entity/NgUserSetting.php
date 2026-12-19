@@ -8,6 +8,7 @@ class NgUserSetting
 {
     private int $userId;
     private bool $isActivated;
+
     public function __construct(int $userId, bool $isActivated)
     {
         $this->userId = $userId;

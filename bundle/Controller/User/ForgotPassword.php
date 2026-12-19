@@ -21,6 +21,7 @@ final class ForgotPassword extends Controller
     private UserService $userService;
     private EventDispatcherInterface $eventDispatcher;
     private ConfigResolverInterface $configResolver;
+
     public function __construct(UserService $userService, EventDispatcherInterface $eventDispatcher, ConfigResolverInterface $configResolver)
     {
         $this->userService = $userService;

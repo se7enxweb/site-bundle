@@ -19,10 +19,12 @@ final class LocationFactory implements FactoryInterface
 {
     private EventDispatcherInterface $eventDispatcher;
     private ExtensionInterface $fallbackExtension;
+
     /**
      * @var \Netgen\Bundle\SiteBundle\Menu\Factory\LocationFactory\ExtensionInterface[]
      */
     private iterable $extensions = [];
+
     /**
      * @param \Netgen\Bundle\SiteBundle\Menu\Factory\LocationFactory\ExtensionInterface[] $extensions
      */

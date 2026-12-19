@@ -17,9 +17,9 @@ use function explode;
 
 final class UpdateContentAlwaysAvailableCommand extends Command
 {
+    protected static $defaultDescription = 'Update always-available state for the given Content item(s)';
     private Repository $repository;
     private ContentService $contentService;
-    protected static $defaultDescription = 'Update always-available state for the given Content item(s)';
 
     private SymfonyStyle $style;
 
@@ -74,7 +74,7 @@ final class UpdateContentAlwaysAvailableCommand extends Command
             $struct->alwaysAvailable = $alwaysAvailableState;
 
             $this->repository->sudo(
-                function () use ($contentInfo, $struct) {
+                function () use ($contentInfo, $struct): void {
                     $this->contentService->updateContentMetadata($contentInfo, $struct);
                 },
             );

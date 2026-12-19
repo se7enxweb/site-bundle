@@ -23,6 +23,7 @@ use const DIRECTORY_SEPARATOR;
 final class DumpDatabaseCommand extends Command
 {
     private Connection $connection;
+
     public function __construct(Connection $connection)
     {
         $this->connection = $connection;

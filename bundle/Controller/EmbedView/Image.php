@@ -14,15 +14,17 @@ use Psr\Log\NullLogger;
 use Symfony\Cmf\Component\Routing\RouteObjectInterface;
 
 use function in_array;
+use function mb_strlen;
 use function mb_substr;
 use function sprintf;
-use function str_starts_with;
+use function strncmp;
 use function trim;
 
 final class Image extends Controller
 {
     private Site $site;
     private ?LoggerInterface $logger = null;
+
     public function __construct(Site $site, ?LoggerInterface $logger = null)
     {
         $this->site = $site;
@@ -42,7 +44,7 @@ final class Image extends Controller
             $location = null;
             $content = null;
 
-            if (strncmp($targetLink, 'ezlocation://', strlen('ezlocation://')) === 0) {
+            if (strncmp($targetLink, 'ezlocation://', mb_strlen('ezlocation://')) === 0) {
                 $locationId = (int) mb_substr($targetLink, 9);
 
                 try {
@@ -57,7 +59,7 @@ final class Image extends Controller
 
                     $this->logger->error(sprintf('Tried to generate link to location #%s without read rights', $locationId));
                 }
-            } elseif (strncmp($targetLink, 'ezcontent://', strlen('ezcontent://')) === 0) {
+            } elseif (strncmp($targetLink, 'ezcontent://', mb_strlen('ezcontent://')) === 0) {
                 $linkedContentId = (int) mb_substr($targetLink, 11);
 
                 try {
@@ -97,9 +99,9 @@ final class Image extends Controller
 
             if ($directDownloadLink !== null) {
                 $targetLink = $directDownloadLink;
-            } elseif (strncmp($targetLink ?? '', 'ezlocation://', strlen('ezlocation://')) === 0) {
+            } elseif (strncmp($targetLink ?? '', 'ezlocation://', mb_strlen('ezlocation://')) === 0) {
                 $targetLink = $this->generateUrl('', [RouteObjectInterface::ROUTE_OBJECT => $location]);
-            } elseif (strncmp($targetLink ?? '', 'ezcontent://', strlen('ezcontent://')) === 0) {
+            } elseif (strncmp($targetLink ?? '', 'ezcontent://', mb_strlen('ezcontent://')) === 0) {
                 $targetLink = $this->generateUrl('', [RouteObjectInterface::ROUTE_OBJECT => $content]);
             }
         }

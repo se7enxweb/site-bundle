@@ -26,6 +26,7 @@ final class Activate extends Controller
     private UserAccountKeyRepository $accountKeyRepository;
     private Repository $repository;
     private ConfigResolverInterface $configResolver;
+
     public function __construct(UserService $userService, EventDispatcherInterface $eventDispatcher, UserAccountKeyRepository $accountKeyRepository, Repository $repository, ConfigResolverInterface $configResolver)
     {
         $this->userService = $userService;

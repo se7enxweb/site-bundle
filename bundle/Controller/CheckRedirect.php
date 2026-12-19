@@ -12,9 +12,10 @@ use Symfony\Component\HttpFoundation\Response;
 final class CheckRedirect extends Controller
 {
     private RedirectHelper $redirectHelper;
+
     public function __construct(RedirectHelper $redirectHelper)
     {
-        /**
+        /*
          * @readonly
          */
         $this->redirectHelper = $redirectHelper;
@@ -22,6 +23,7 @@ final class CheckRedirect extends Controller
 
     /**
      * Action for viewing content which has redirect fields.
+     *
      * @return \Netgen\Bundle\IbexaSiteApiBundle\View\ContentView|\Symfony\Component\HttpFoundation\Response
      */
     public function __invoke(ContentView $view)

@@ -18,6 +18,7 @@ final class UserRegisterVoter implements VoterInterface
 {
     private PermissionResolver $permissionResolver;
     private RequestStack $requestStack;
+
     public function __construct(PermissionResolver $permissionResolver, RequestStack $requestStack)
     {
         $this->permissionResolver = $permissionResolver;

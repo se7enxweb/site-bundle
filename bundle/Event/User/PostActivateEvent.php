@@ -9,6 +9,7 @@ use Ibexa\Contracts\Core\Repository\Values\User\User;
 final class PostActivateEvent extends UserEvent
 {
     private User $user;
+
     public function __construct(User $user)
     {
         $this->user = $user;

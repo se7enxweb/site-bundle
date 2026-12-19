@@ -23,13 +23,13 @@ use function usort;
 
 final class SiteRuntime
 {
-    private PathHelper $pathHelper;
-    private LocaleConverterInterface $localeConverter;
-    private LoadService $loadService;
     private const WORDS_PER_MINUTE = 230;
     private const GROUP_FIELDS_GROUP = 'group';
     private const GROUP_FIELDS_POSITION = 'position';
     private const GROUP_FIELDS_FIELD = 'field';
+    private PathHelper $pathHelper;
+    private LocaleConverterInterface $localeConverter;
+    private LoadService $loadService;
 
     public function __construct(PathHelper $pathHelper, LocaleConverterInterface $localeConverter, LoadService $loadService)
     {

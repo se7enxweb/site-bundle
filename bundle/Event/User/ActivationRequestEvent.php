@@ -10,6 +10,7 @@ final class ActivationRequestEvent extends UserEvent
 {
     private string $email;
     private ?User $user = null;
+
     public function __construct(string $email, ?User $user = null)
     {
         $this->email = $email;

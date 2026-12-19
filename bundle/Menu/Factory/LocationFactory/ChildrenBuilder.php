@@ -24,6 +24,7 @@ final class ChildrenBuilder
     private LoadService $loadService;
     private FilterService $filterService;
     private ?LoggerInterface $logger = null;
+
     public function __construct(LoadService $loadService, FilterService $filterService, ?LoggerInterface $logger = null)
     {
         $this->loadService = $loadService;

@@ -12,6 +12,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManager;
 final class SetCsrfEnabledEventListener implements EventSubscriberInterface
 {
     private ?CsrfTokenManager $csrfTokenManager = null;
+
     public function __construct(?CsrfTokenManager $csrfTokenManager = null)
     {
         $this->csrfTokenManager = $csrfTokenManager;
