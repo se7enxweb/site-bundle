@@ -55,7 +55,9 @@ final class Link implements Converter
             $hrefResolved = '#';
             $href = $link->getAttribute('xlink:href');
             preg_match('~^(.+://)?([^#]*)?(#.*|\s*)?$~', $href, $matches);
-            [, $scheme, $id, $fragment] = $matches;
+            $scheme = $matches[1] ?? '';
+            $id = $matches[2] ?? '';
+            $fragment = $matches[3] ?? '';
 
             if ($scheme === 'ezcontent://') {
                 try {
