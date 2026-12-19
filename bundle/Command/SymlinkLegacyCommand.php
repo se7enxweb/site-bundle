@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\Command;
 
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-class SymlinkLegacyCommand extends SymlinkCommand
+class SymlinkLegacyCommand extends Command
 {
     protected function configure(): void
     {
@@ -18,7 +19,7 @@ class SymlinkLegacyCommand extends SymlinkCommand
         $this->setName('ngsite:symlink:legacy');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): ?int
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln('<info>ngsite:symlink:legacy is a placeholder and does nothing. You can safely remove this script if not needed.</info>');
 
