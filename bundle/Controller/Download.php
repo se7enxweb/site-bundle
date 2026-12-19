@@ -83,7 +83,7 @@ final class Download extends Controller
             throw $this->createAccessDeniedException();
         }
 
-        if ($binaryFieldValue instanceof BinaryBaseValue) {
+        if ($binaryFieldValue instanceof BinaryBaseValue && $binaryFieldValue->id !== null) {
             $ioService = $this->ioFileService;
             $binaryFile = $this->ioFileService->loadBinaryFile($binaryFieldValue->id);
         } elseif ($binaryFieldValue instanceof ImageValue) {

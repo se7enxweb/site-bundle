@@ -49,7 +49,8 @@
         "phpstan/phpstan": "^1.9",
         "phpstan/phpstan-strict-rules": "^1.4",
         "phpstan/phpstan-symfony": "^1.2",
-        "phpstan/phpstan-doctrine": "^1.3"
+        "phpstan/phpstan-doctrine": "^1.3",
+        "phpunit/phpunit": "^10.5 || ^11.5"
     },
     "replace": {
         "netgen/site-bundle": "*"
@@ -67,9 +68,15 @@
             "Netgen\\Bundle\\SiteBundle\\": "bundle/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\Bundle\\SiteBundle\\Tests\\": "tests/"
+        }
+    },
     "scripts": {
         "fix": "@php vendor/bin/php-cs-fixer fix",
-        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle"
+        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle",
+        "test": "@php vendor/bin/phpunit --colors=always"
     },
     "extra": {
         "branch-alias": {
