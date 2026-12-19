@@ -21,6 +21,7 @@ final class RelationListMenuBuilder
     private LoadService $loadService;
     private Provider $namedObjectProvider;
     private ?LoggerInterface $logger = null;
+
     public function __construct(FactoryInterface $factory, LoadService $loadService, Provider $namedObjectProvider, ?LoggerInterface $logger = null)
     {
         $this->factory = $factory;
@@ -35,9 +36,9 @@ final class RelationListMenuBuilder
      */
     public function createRelationListMenu(string $fieldIdentifier, ?int $contentId = null): ItemInterface
     {
-        $content = $contentId !== null ?
-            $this->loadService->loadContent($contentId) :
-            $this->namedObjectProvider->getLocation('site_info')->content;
+        $content = $contentId !== null
+            ? $this->loadService->loadContent($contentId)
+            : $this->namedObjectProvider->getLocation('site_info')->content;
 
         $menu = $this->factory->createItem('root');
 

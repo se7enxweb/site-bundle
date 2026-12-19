@@ -24,38 +24,37 @@ use function sprintf;
 
 final class Link implements Converter
 {
+    private const DOWNLOAD_LINK_INLINE = 1;
     private Repository $repository;
     private LoadService $loadService;
     private RouterInterface $router;
     private ConfigResolverInterface $configResolver;
     private ?LoggerInterface $logger = null;
-    private const DOWNLOAD_LINK_INLINE = 1;
 
     public function __construct(
         Repository $repository,
         LoadService $loadService,
         RouterInterface $router,
         ConfigResolverInterface $configResolver,
-        ?LoggerInterface $logger = null
-    )
-    {
-        /**
+        ?LoggerInterface $logger = null,
+    ) {
+        /*
          * @readonly
          */
         $this->repository = $repository;
-        /**
+        /*
          * @readonly
          */
         $this->loadService = $loadService;
-        /**
+        /*
          * @readonly
          */
         $this->router = $router;
-        /**
+        /*
          * @readonly
          */
         $this->configResolver = $configResolver;
-        /**
+        /*
          * @readonly
          */
         $this->logger = $logger;

@@ -15,6 +15,7 @@ final class GlobalVariable
     private Provider $namedObjectProvider;
     private PermissionService $permissionService;
     private LoadService $loadService;
+
     public function __construct(Provider $namedObjectProvider, PermissionService $permissionService, LoadService $loadService)
     {
         $this->namedObjectProvider = $namedObjectProvider;

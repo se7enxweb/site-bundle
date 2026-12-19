@@ -13,6 +13,7 @@ use Throwable;
 final class GitDataCollector extends DataCollector
 {
     private string $projectDir;
+
     public function __construct(string $projectDir)
     {
         $this->projectDir = $projectDir;

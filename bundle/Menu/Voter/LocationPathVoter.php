@@ -17,6 +17,7 @@ use function in_array;
 final class LocationPathVoter implements VoterInterface
 {
     private RequestStack $requestStack;
+
     public function __construct(RequestStack $requestStack)
     {
         $this->requestStack = $requestStack;

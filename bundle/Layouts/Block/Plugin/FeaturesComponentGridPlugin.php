@@ -16,6 +16,7 @@ final class FeaturesComponentGridPlugin extends Plugin
      * @var string[]
      */
     private array $columns;
+
     /**
      * @param string[] $columns The list of columns available. Key should be
      * number of columns, while values should be human readable names of the columns.

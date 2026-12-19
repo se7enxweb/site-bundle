@@ -18,8 +18,9 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 use function in_array;
+use function mb_strlen;
 use function sprintf;
-use function str_starts_with;
+use function strncmp;
 
 final class MenuItemExtension implements ExtensionInterface
 {
@@ -28,6 +29,7 @@ final class MenuItemExtension implements ExtensionInterface
     private ConfigResolverInterface $configResolver;
     private ChildrenBuilder $childrenBuilder;
     private ?LoggerInterface $logger = null;
+
     public function __construct(UrlGeneratorInterface $urlGenerator, RequestStack $requestStack, ConfigResolverInterface $configResolver, ChildrenBuilder $childrenBuilder, ?LoggerInterface $logger = null)
     {
         $this->urlGenerator = $urlGenerator;
@@ -87,7 +89,7 @@ final class MenuItemExtension implements ExtensionInterface
     {
         $uri = $urlValue->link ?? '';
 
-        if (strncmp($uri, 'http', strlen('http')) !== 0) {
+        if (strncmp($uri, 'http', mb_strlen('http')) !== 0) {
             $request = $this->requestStack->getMainRequest();
             if (!$request instanceof Request) {
                 return;

@@ -17,10 +17,12 @@ final class VerticalWhitespacePlugin extends Plugin
      * @var array<string, string>
      */
     private array $top;
+
     /**
      * @var array<string, string>
      */
     private array $bottom;
+
     /**
      * @param array<string, string> $top
      * @param array<string, string> $bottom

@@ -27,6 +27,7 @@ final class MailHelper
     private TranslatorInterface $translator;
     private ConfigResolverInterface $configResolver;
     private ?LoggerInterface $logger = null;
+
     public function __construct(MailerInterface $mailer, Environment $twig, TranslatorInterface $translator, ConfigResolverInterface $configResolver, ?LoggerInterface $logger = null)
     {
         $this->mailer = $mailer;
@@ -102,9 +103,9 @@ final class MailHelper
         }
 
         if ($this->configResolver->hasParameter('mail.sender_email', 'ngsite')) {
-            $name = $this->configResolver->hasParameter('mail.sender_name', 'ngsite') ?
-                $this->configResolver->getParameter('mail.sender_name', 'ngsite') :
-                '';
+            $name = $this->configResolver->hasParameter('mail.sender_name', 'ngsite')
+                ? $this->configResolver->getParameter('mail.sender_name', 'ngsite')
+                : '';
 
             return new Address(
                 $this->configResolver->getParameter('mail.sender_email', 'ngsite'),

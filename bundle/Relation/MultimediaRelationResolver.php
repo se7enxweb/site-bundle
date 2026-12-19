@@ -8,10 +8,14 @@ use Netgen\IbexaSiteApi\API\Values\Location;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 use function array_merge;
+use function array_values;
+use function is_array;
+use function iterator_to_array;
 
 final class MultimediaRelationResolver implements LocationRelationResolverInterface
 {
     private LocationRelationResolverInterface $innerResolver;
+
     public function __construct(LocationRelationResolverInterface $innerResolver)
     {
         $this->innerResolver = $innerResolver;

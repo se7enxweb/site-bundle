@@ -1,0 +1,66 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/Command/BaseMultiprocessCommand.php
+
+		-
+			message: "#^Parameter \\#1 \\$binaryFileId of method Ibexa\\\\Core\\\\IO\\\\IOServiceInterface\\:\\:loadBinaryFile\\(\\) expects string, string\\|null given\\.$#"
+			count: 1
+			path: bundle/Controller/Download.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 4
+			path: bundle/Controller/EmbedView/Image.php
+
+		-
+			message: "#^Cannot call method critical\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 2
+			path: bundle/Controller/InfoCollection/ProxyFormHandler.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/Helper/MailHelper.php
+
+		-
+			message: "#^Cannot call method warning\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/InfoCollection/NewsletterService.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, Ibexa\\\\Contracts\\\\ContentForms\\\\Data\\\\Content\\\\FieldData\\|null given\\.$#"
+			count: 4
+			path: bundle/InfoCollection/NewsletterService.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 4
+			path: bundle/Menu/Factory/LocationFactory/ChildrenBuilder.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/Menu/Factory/LocationFactory/MenuItemExtension.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/Menu/Factory/LocationFactory/ShortcutExtension.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 2
+			path: bundle/Menu/RelationListMenuBuilder.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 1
+			path: bundle/Relation/LocationRelationResolver.php
+
+		-
+			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
+			count: 2
+			path: bundle/RichText/Converter/Link.php

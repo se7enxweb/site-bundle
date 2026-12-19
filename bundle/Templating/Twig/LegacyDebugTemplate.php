@@ -32,5 +32,5 @@ class LegacyDebugTemplate extends BaseDebugTemplate
         return [];
     }
 
-    protected function doDisplay(array $context, array $blocks = []) {}
+    protected function doDisplay(array $context, array $blocks = []): void {}
 }

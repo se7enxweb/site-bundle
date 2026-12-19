@@ -9,6 +9,7 @@ use Ibexa\Contracts\Core\Repository\Values\User\UserCreateStruct;
 final class PreRegisterEvent extends UserEvent
 {
     private UserCreateStruct $userCreateStruct;
+
     public function __construct(UserCreateStruct $userCreateStruct)
     {
         $this->userCreateStruct = $userCreateStruct;

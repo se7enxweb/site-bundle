@@ -11,6 +11,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 final class CreateUserListener implements EventSubscriberInterface
 {
     private NgUserSettingRepository $ngUserSettingRepository;
+
     public function __construct(NgUserSettingRepository $ngUserSettingRepository)
     {
         $this->ngUserSettingRepository = $ngUserSettingRepository;

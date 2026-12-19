@@ -11,6 +11,7 @@ final class PrePasswordResetEvent extends UserEvent
 {
     private User $user;
     private UserUpdateStruct $userUpdateStruct;
+
     public function __construct(User $user, UserUpdateStruct $userUpdateStruct)
     {
         $this->user = $user;

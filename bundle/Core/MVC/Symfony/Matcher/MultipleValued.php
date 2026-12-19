@@ -19,8 +19,9 @@ abstract class MultipleValued
      * Registers the matching configuration for the matcher.
      * $matchingConfig can have single (string|int...) or multiple values (array).
      *
-     * @throws \InvalidArgumentException Should be thrown if $matchingConfig is not valid
      * @param mixed $matchingConfig
+     *
+     * @throws \InvalidArgumentException Should be thrown if $matchingConfig is not valid
      */
     public function setMatchingConfig($matchingConfig): void
     {

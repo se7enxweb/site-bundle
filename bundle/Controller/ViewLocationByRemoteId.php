@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class ViewLocationByRemoteId extends Controller
 {
     private LoadService $loadService;
+
     public function __construct(LoadService $loadService)
     {
         $this->loadService = $loadService;

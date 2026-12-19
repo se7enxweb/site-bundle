@@ -13,6 +13,7 @@ final class DownloadEvent extends Event
     private int $fieldId;
     private int $versionNo;
     private BinaryStreamResponse $response;
+
     public function __construct(int $contentId, int $fieldId, int $versionNo, BinaryStreamResponse $response)
     {
         $this->contentId = $contentId;

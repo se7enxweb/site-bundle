@@ -18,6 +18,7 @@ final class LocationRelationResolver implements LocationRelationResolverInterfac
 {
     private LoadService $loadService;
     private ?LoggerInterface $logger = null;
+
     public function __construct(LoadService $loadService, ?LoggerInterface $logger = null)
     {
         $this->loadService = $loadService;

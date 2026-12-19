@@ -15,17 +15,18 @@ final class Menu extends Controller
     private MenuProviderInterface $menuProvider;
     private RendererProviderInterface $menuRenderer;
     private TagHandler $tagHandler;
+
     public function __construct(MenuProviderInterface $menuProvider, RendererProviderInterface $menuRenderer, TagHandler $tagHandler)
     {
-        /**
+        /*
          * @readonly
          */
         $this->menuProvider = $menuProvider;
-        /**
+        /*
          * @readonly
          */
         $this->menuRenderer = $menuRenderer;
-        /**
+        /*
          * @readonly
          */
         $this->tagHandler = $tagHandler;

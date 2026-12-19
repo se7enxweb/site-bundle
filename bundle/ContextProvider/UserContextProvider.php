@@ -11,6 +11,7 @@ use Ibexa\Contracts\Core\Repository\PermissionService;
 final class UserContextProvider implements ContextProvider
 {
     private PermissionService $permissionService;
+
     public function __construct(PermissionService $permissionService)
     {
         $this->permissionService = $permissionService;

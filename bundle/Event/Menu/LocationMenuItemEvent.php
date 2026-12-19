@@ -15,6 +15,7 @@ final class LocationMenuItemEvent extends Event
 {
     private ItemInterface $item;
     private Location $location;
+
     public function __construct(ItemInterface $item, Location $location)
     {
         $this->item = $item;

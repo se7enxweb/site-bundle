@@ -11,9 +11,10 @@ use Symfony\Component\HttpFoundation\Response;
 final class ViewModal extends Controller
 {
     private RefererResolver $refererResolver;
+
     public function __construct(RefererResolver $refererResolver)
     {
-        /**
+        /*
          * @readonly
          */
         $this->refererResolver = $refererResolver;

@@ -18,6 +18,7 @@ use Symfony\Component\Form\FormInterface;
 final class BinaryFileFormMapper implements FieldValueFormMapperInterface
 {
     private FieldTypeService $fieldTypeService;
+
     public function __construct(FieldTypeService $fieldTypeService)
     {
         $this->fieldTypeService = $fieldTypeService;

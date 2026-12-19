@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 final class SessionContextProvider implements ContextProvider
 {
     private SessionInterface $session;
+
     public function __construct(SessionInterface $session)
     {
         $this->session = $session;
