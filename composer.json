@@ -21,7 +21,7 @@
     ],
     "require": {
         "php": "^8.2",
-        "ibexa/core": "^4.6",
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.24",
         "ibexa/content-forms": "^4.6",
         "symfony/mailer": "^5.4",
         "netgen/ibexa-forms-bundle": "^4.0",
