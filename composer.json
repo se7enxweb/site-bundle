@@ -43,6 +43,7 @@
         "netgen/ibexa-search-extra": "^4.0"
     },
     "require-dev": {
+        "se7enxweb/rest": "^5.0.11",
         "netgen/layouts-standard": "^2.0",
         "netgen/layouts-ibexa": "^2.0",
         "php-cs-fixer/shim": "^3.14",
