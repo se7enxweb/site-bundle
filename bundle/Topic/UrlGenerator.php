@@ -26,6 +26,7 @@ final class UrlGenerator
     private LoadService $loadService;
     private ConfigResolverInterface $configResolver;
     private UrlGeneratorInterface $urlGenerator;
+
     public function __construct(FindService $findService, LoadService $loadService, ConfigResolverInterface $configResolver, UrlGeneratorInterface $urlGenerator)
     {
         $this->findService = $findService;
@@ -52,6 +53,7 @@ final class UrlGenerator
      * If exists, returns the location of the content with ng_topic identifier connected to provided tag.
      *
      * Otherwise, the tag itself is returned.
+     *
      * @return \Netgen\IbexaSiteApi\API\Values\Location|\Netgen\TagsBundle\API\Repository\Values\Tags\Tag
      */
     private function getTopicValueObject(Tag $tag)

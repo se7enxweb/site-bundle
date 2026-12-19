@@ -33,8 +33,6 @@ use function count;
 
 final class ContentByTopicHandler implements QueryTypeHandlerInterface
 {
-    private LoadService $loadService;
-    private FindService $findService;
     use Traits\ContentTypeFilterTrait;
     use Traits\MainLocationFilterTrait;
     use Traits\ObjectStateFilterTrait;
@@ -42,6 +40,8 @@ final class ContentByTopicHandler implements QueryTypeHandlerInterface
     use Traits\QueryTypeFilterTrait;
     use Traits\SectionFilterTrait;
     use Traits\SortTrait;
+    private LoadService $loadService;
+    private FindService $findService;
 
     public function __construct(
         LoadService $loadService,
@@ -49,7 +49,7 @@ final class ContentByTopicHandler implements QueryTypeHandlerInterface
         LocationService $locationService,
         SectionHandler $sectionHandler,
         ObjectStateHandler $objectStateHandler,
-        ContentProviderInterface $contentProvider
+        ContentProviderInterface $contentProvider,
     ) {
         $this->loadService = $loadService;
         $this->findService = $findService;

@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class RelatedMultimediaItems extends Controller
 {
     private LocationRelationResolverInterface $multimediaResolver;
+
     public function __construct(LocationRelationResolverInterface $multimediaResolver)
     {
         $this->multimediaResolver = $multimediaResolver;

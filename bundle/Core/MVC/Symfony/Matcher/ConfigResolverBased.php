@@ -12,6 +12,7 @@ use function is_array;
 abstract class ConfigResolverBased extends MultipleValued
 {
     private ConfigResolverInterface $configResolver;
+
     public function __construct(ConfigResolverInterface $configResolver)
     {
         $this->configResolver = $configResolver;
@@ -24,6 +25,7 @@ abstract class ConfigResolverBased extends MultipleValued
      *
      * First element in the value array should be the name of the parameter and the
      * second should be the namespace.
+     *
      * @param mixed $value
      */
     public function doMatch($value): bool

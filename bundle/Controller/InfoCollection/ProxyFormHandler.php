@@ -35,36 +35,36 @@ final class ProxyFormHandler extends Controller
     private EventDispatcherInterface $eventDispatcher;
     private RefererResolver $refererResolver;
     private ?LoggerInterface $logger = null;
+
     public function __construct(
         RequestStack $requestStack,
         CaptchaService $captchaService,
         Handler $handler,
         EventDispatcherInterface $eventDispatcher,
         RefererResolver $refererResolver,
-        ?LoggerInterface $logger = null
-    )
-    {
-        /**
+        ?LoggerInterface $logger = null,
+    ) {
+        /*
          * @readonly
          */
         $this->requestStack = $requestStack;
-        /**
+        /*
          * @readonly
          */
         $this->captchaService = $captchaService;
-        /**
+        /*
          * @readonly
          */
         $this->handler = $handler;
-        /**
+        /*
          * @readonly
          */
         $this->eventDispatcher = $eventDispatcher;
-        /**
+        /*
          * @readonly
          */
         $this->refererResolver = $refererResolver;
-        /**
+        /*
          * @readonly
          */
         $this->logger = $logger;

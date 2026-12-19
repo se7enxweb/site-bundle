@@ -13,6 +13,7 @@ use function trim;
 final class SiteName implements HandlerInterface
 {
     private Provider $namedObjectProvider;
+
     public function __construct(Provider $namedObjectProvider)
     {
         $this->namedObjectProvider = $namedObjectProvider;

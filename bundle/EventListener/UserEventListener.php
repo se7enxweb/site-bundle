@@ -21,6 +21,7 @@ abstract class UserEventListener
     protected UserAccountKeyRepository $userAccountKeyRepository;
     protected LoadService $loadService;
     protected Repository $repository;
+
     public function __construct(MailHelper $mailHelper, ConfigResolverInterface $configResolver, NgUserSettingRepository $ngUserSettingRepository, UserAccountKeyRepository $userAccountKeyRepository, LoadService $loadService, Repository $repository)
     {
         $this->mailHelper = $mailHelper;

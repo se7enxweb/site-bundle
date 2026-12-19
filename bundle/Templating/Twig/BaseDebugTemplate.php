@@ -10,11 +10,14 @@ use Twig\Template;
 use function dirname;
 use function getcwd;
 use function implode;
+use function is_array;
+use function iterator_to_array;
 use function mb_stripos;
+use function mb_strlen;
+use function mb_strpos;
 use function mb_substr;
 use function preg_replace;
-use function str_contains;
-use function str_ends_with;
+use function substr_compare;
 use function trim;
 
 /**
@@ -39,12 +42,12 @@ abstract class BaseDebugTemplate extends Template
         $templateResult = implode('', is_array($result) ? $result : iterator_to_array($result, false));
 
         $templateName = trim($this->fileSystem->makePathRelative($this->getSourceContext()->getPath(), dirname((string) getcwd())), '/');
-        $isHtmlTemplate = substr_compare($templateName, 'html.twig', -strlen('html.twig')) === 0;
+        $isHtmlTemplate = substr_compare($templateName, 'html.twig', -mb_strlen('html.twig')) === 0;
         $templateName = $isHtmlTemplate ? $templateName . ' (' . $this->getSourceContext()->getName() . ')' : $templateName;
 
         // Display start template comment, if applicable.
         if ($isHtmlTemplate) {
-            if (strpos(trim($templateResult), '<!doctype') !== false) {
+            if (mb_strpos(trim($templateResult), '<!doctype') !== false) {
                 $templateResult = (string) preg_replace(
                     '#(<!doctype[^>]+>)#im',
                     "$1\n<!-- START " . $templateName . ' -->',
@@ -57,7 +60,7 @@ abstract class BaseDebugTemplate extends Template
 
         // Display stop template comment after result, if applicable.
         if ($isHtmlTemplate) {
-            if (strpos($templateResult, '</body>') !== false) {
+            if (mb_strpos($templateResult, '</body>') !== false) {
                 $bodyPos = (int) mb_stripos($templateResult, '</body>');
 
                 // Add layout template name before </body>, to avoid display quirks in some browsers.

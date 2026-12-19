@@ -16,6 +16,7 @@ final class EsiFragmentEventListener implements EventSubscriberInterface
 {
     private RequestStack $requestStack;
     private string $fragmentPath;
+
     public function __construct(RequestStack $requestStack, string $fragmentPath)
     {
         $this->requestStack = $requestStack;

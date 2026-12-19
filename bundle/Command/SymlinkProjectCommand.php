@@ -25,6 +25,7 @@ final class SymlinkProjectCommand extends Command
 {
     private KernelInterface $kernel;
     private Filesystem $fileSystem;
+
     /**
      * If true, command will destroy existing symlinks before recreating them.
      */

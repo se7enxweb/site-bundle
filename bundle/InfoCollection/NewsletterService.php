@@ -26,13 +26,6 @@ use function reset;
 
 final class NewsletterService
 {
-    private MailerInterface $mailer;
-    private MailerLite $mailerLite;
-    private string $mailerLiteApiKey;
-    private TranslatorInterface $translator;
-    private string $newsletterSenderEmail;
-    private string $newsletterRecipientEmail;
-    private ?LoggerInterface $logger = null;
     public const ALREADY_ACTIVE = 'already_active';
 
     public const NEW_UNCONFIRMED = 'new';
@@ -40,6 +33,13 @@ final class NewsletterService
     public const PREVIOUS_UNCONFIRMED = 'unconfirmed';
 
     public const UNSUBSCRIBED = 'unsubscribed';
+    private MailerInterface $mailer;
+    private MailerLite $mailerLite;
+    private string $mailerLiteApiKey;
+    private TranslatorInterface $translator;
+    private string $newsletterSenderEmail;
+    private string $newsletterRecipientEmail;
+    private ?LoggerInterface $logger = null;
 
     public function __construct(MailerInterface $mailer, MailerLite $mailerLite, string $mailerLiteApiKey, TranslatorInterface $translator, string $newsletterSenderEmail, string $newsletterRecipientEmail, ?LoggerInterface $logger = null)
     {
@@ -210,6 +210,7 @@ final class NewsletterService
 
     /**
      * @param array<string, mixed> $subscriberData
+     *
      * @return mixed
      */
     private function addSubscriberToGroup(int $groupId, array $subscriberData)

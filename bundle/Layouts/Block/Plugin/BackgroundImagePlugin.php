@@ -20,6 +20,7 @@ use Netgen\Layouts\Standard\Block\BlockDefinition\Handler\ListHandler;
 final class BackgroundImagePlugin extends Plugin
 {
     private LoadService $loadService;
+
     public function __construct(LoadService $loadService)
     {
         $this->loadService = $loadService;

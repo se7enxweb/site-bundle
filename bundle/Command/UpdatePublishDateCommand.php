@@ -29,6 +29,7 @@ use const PHP_EOL;
 final class UpdatePublishDateCommand extends Command
 {
     private Repository $repository;
+
     public function __construct(Repository $repository)
     {
         $this->repository = $repository;
@@ -130,18 +131,22 @@ final class UpdatePublishDateCommand extends Command
 
                 $dateFieldValue = $content->getFieldValue(
                     $fieldDefIdentifier,
-                    (bool) $input->getOption('use-main-translation') ?
-                        $content->contentInfo->mainLanguageCode :
-                        null,
+                    (bool) $input->getOption('use-main-translation')
+                        ? $content->contentInfo->mainLanguageCode
+                        : null,
                 );
 
                 switch (true) {
                     case $dateFieldValue instanceof DateAndTimeValue:
                         $dateValueData = $dateFieldValue->value;
+
                         break;
+
                     case $dateFieldValue instanceof DateValue:
                         $dateValueData = $dateFieldValue->date;
+
                         break;
+
                     default:
                         throw new RuntimeException(
                             sprintf(

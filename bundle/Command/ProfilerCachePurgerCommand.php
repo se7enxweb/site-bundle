@@ -13,6 +13,7 @@ use Symfony\Component\HttpKernel\Profiler\Profiler;
 final class ProfilerCachePurgerCommand extends Command
 {
     private ?Profiler $profiler = null;
+
     public function __construct(?Profiler $profiler = null)
     {
         $this->profiler = $profiler;

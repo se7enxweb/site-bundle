@@ -13,6 +13,7 @@ final class RefererResolver
 {
     private RequestStack $requestStack;
     private UrlGeneratorInterface $urlGenerator;
+
     public function __construct(RequestStack $requestStack, UrlGeneratorInterface $urlGenerator)
     {
         $this->requestStack = $requestStack;
