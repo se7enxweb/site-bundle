@@ -14,6 +14,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      - uses: docker://oskarstark/php-cs-fixer-ga
+      # The lowest PHP version the code style is checked on: fixers such as mb_str_functions
+      # depend on the PHP version they run on (mb_trim() exists from PHP 8.4 on only).
+      - uses: shivammathur/setup-php@v2
         with:
-          args: --diff --dry-run
+          php-version: '8.1'
+          tools: php-cs-fixer:3
+          coverage: none
+      - run: php-cs-fixer fix --diff --dry-run
