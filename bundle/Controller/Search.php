@@ -13,7 +13,9 @@ use function trim;
 
 final class Search extends Controller
 {
-    public function __construct(private readonly SuggestionResolver $suggestionResolver) {}
+    public function __construct(
+        private readonly SuggestionResolver $suggestionResolver,
+    ) {}
 
     /**
      * Action for displaying the results of full text search.
