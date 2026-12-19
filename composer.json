@@ -1,6 +1,6 @@
 {
     "name": "se7enxweb/site-bundle",
-    "description": "se7enxweb Site Bundle for eZ Platform 3.3 — implements common site features used to run websites on eZ Platform + Netgen Layouts + Media Site",
+    "description": "se7enxweb Site Bundle for eZ Platform 3.3 — implements common site features used to run websites on eZ Platform + Exponential Platform Layouts + Media Site",
     "license": "GPL-2.0-only",
     "type": "ezplatform-bundle",
     "keywords": [
