@@ -22,10 +22,6 @@ parameters:
         - '#Access to an undefined property Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Query\\CriterionInterface::\$\w+#'
         - '#Cannot access property \$\w+ on Ibexa\\Contracts\\Core\\FieldType\\Value\|null#'
 
-        # Ibexa Site API
-
-        - '#Access to an undefined property Netgen\\IbexaSiteApi\\API\\Settings::\$\w+#'
-
         # Wrong typehints in vendor packages
 
         -
