@@ -49,66 +49,6 @@ parameters:
 			path: bundle/Command/GenerateImageVariationsCommand.php
 
 		-
-			message: '#^Access to undefined constant Netgen\\Layouts\\API\\Values\\Value\:\:STATUS_PUBLISHED\.$#'
-			identifier: classConstant.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\LayoutResolver\\Rule\:\:getId\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\LayoutResolver\\Rule\:\:getLayout\(\)\.$#'
-			identifier: method.notFound
-			count: 3
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\API\\Values\\Layout\\Layout\:\:getId\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Block\\BlockType\\BlockType\:\:getDefaultParameters\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Block\\BlockType\\BlockType\:\:getDefinition\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\ParameterDefinition\:\:getType\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\ParameterDefinitionCollectionInterface\:\:getParameterDefinitions\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Call to static method fromString\(\) on an unknown class Ramsey\\Uuid\\Uuid\.$#'
-			identifier: class.notFound
-			count: 2
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
-			message: '#^Cannot call method fetchAllAssociative\(\) on Doctrine\\DBAL\\Result\|int\|string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: bundle/Command/GenerateShowcaseCommand.php
-
-		-
 			message: '#^Property Netgen\\Bundle\\SiteBundle\\Command\\MoveContentTypeCommand\:\:\$defaultDescription has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -221,24 +161,6 @@ parameters:
 			identifier: property.protected
 			count: 1
 			path: bundle/InfoCollection/NewsletterService.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:getValue\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Layouts/Block/Plugin/BackgroundImagePlugin.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:isEmpty\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: bundle/Layouts/Block/Plugin/BackgroundImagePlugin.php
-
-		-
-			message: '#^Call to an undefined method Netgen\\Layouts\\Parameters\\Parameter\:\:getValue\(\)\.$#'
-			identifier: method.notFound
-			count: 4
-			path: bundle/Layouts/Query/ContentByTopicHandler.php
 
 		-
 			message: '#^Method Netgen\\Bundle\\SiteBundle\\NetgenSiteBundle\:\:getContainerExtension\(\) should return Symfony\\Component\\DependencyInjection\\Extension\\ExtensionInterface but returns Symfony\\Component\\DependencyInjection\\Extension\\ExtensionInterface\|false\.$#'

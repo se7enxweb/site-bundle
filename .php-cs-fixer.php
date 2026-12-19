@@ -9,7 +9,7 @@ return (new Netgen\CodingStandard\PhpCsFixer\Config())
     ->addRules(['mb_str_functions' => false])
     ->setFinder(
         PhpCsFixer\Finder::create()
-            ->in('bundle')
+            ->in(['bundle', 'tests'])
             // Twig debug template for the legacy kernel, excluded from static analysis as well
             ->notPath('Templating/Twig/LegacyDebugTemplate.php')
     )
