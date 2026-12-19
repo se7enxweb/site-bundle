@@ -21,8 +21,8 @@
     ],
     "require": {
         "php": "^8.3",
-        "se7enxweb/exponential-platform-dxp-core": "^5.1.3",
-        "ibexa/content-forms": "^5.0",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/content-forms": "^5.0.11.1",
         "symfony/mailer": "^7.3",
         "symfony/polyfill-php84": "^1.33",
         "netgen/ibexa-forms-bundle": "^5.0",
@@ -43,7 +43,7 @@
         "netgen/ibexa-search-extra": "^4.0"
     },
     "require-dev": {
-        "se7enxweb/rest": "^5.0.11",
+        "se7enxweb/rest": "^5.0.11.1",
         "netgen/layouts-standard": "^2.0",
         "netgen/layouts-ibexa": "^2.0",
         "php-cs-fixer/shim": "^3.14",
@@ -51,7 +51,16 @@
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpstan/phpstan-doctrine": "^2.0",
-        "phpunit/phpunit": "^11.5 || ^12.0"
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "se7enxweb/admin-ui": "^5.0.11.1",
+        "se7enxweb/design-engine": "^5.0.11.1",
+        "se7enxweb/fieldtype-richtext": "^5.0.11.1",
+        "se7enxweb/http-cache": "^5.0.11.1",
+        "se7enxweb/notifications": "^5.0.11.1",
+        "se7enxweb/search": "^5.0.11.1",
+        "se7enxweb/solr": "^5.0.11.1",
+        "se7enxweb/twig-components": "^5.0.11.1",
+        "se7enxweb/user": "^5.0.11.1"
     },
     "replace": {
         "netgen/site-bundle": "*"
