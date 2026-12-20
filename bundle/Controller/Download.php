@@ -83,10 +83,22 @@ final class Download extends Controller
             throw $this->createAccessDeniedException();
         }
 
-        if ($binaryFieldValue instanceof BinaryBaseValue && $binaryFieldValue->id !== null) {
+        if ($binaryFieldValue instanceof BinaryBaseValue) {
+            if ($binaryFieldValue->id === null) {
+                throw $this->createNotFoundException(
+                    $this->translator->trans('download.file_not_found', [], 'ngsite'),
+                );
+            }
+
             $ioService = $this->ioFileService;
             $binaryFile = $this->ioFileService->loadBinaryFile($binaryFieldValue->id);
         } elseif ($binaryFieldValue instanceof ImageValue) {
+            if ($binaryFieldValue->id === null) {
+                throw $this->createNotFoundException(
+                    $this->translator->trans('download.file_not_found', [], 'ngsite'),
+                );
+            }
+
             $ioService = $this->ioImageService;
             $binaryFile = $this->ioImageService->loadBinaryFile($binaryFieldValue->id);
         } else {
