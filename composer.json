@@ -61,7 +61,8 @@
         "se7enxweb/templated-uri-bundle": "^3.3.2.3",
         "se7enxweb/templated-uri-router": "^3.3.0.1",
         "se7enxweb/twig-components": "^4.6.33.1",
-        "se7enxweb/user": "^4.6.33.1"
+        "se7enxweb/user": "^4.6.33.1",
+        "phpunit/phpunit": "^10.5 || ^11.5"
     },
     "replace": {
         "netgen/site-bundle": "*"
@@ -79,9 +80,15 @@
             "Netgen\\Bundle\\SiteBundle\\": "bundle/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\Bundle\\SiteBundle\\Tests\\": "tests/"
+        }
+    },
     "scripts": {
         "fix": "@php vendor/bin/php-cs-fixer fix",
-        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle"
+        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi bundle",
+        "test": "@php vendor/bin/phpunit --colors=always"
     },
     "extra": {
         "branch-alias": {
