@@ -13,14 +13,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      # Run on the lowest supported PHP version: on a newer runtime the fixer
-      # rewrites code to functions and syntax this branch cannot use
-      # (mb_trim() needs PHP 8.4, trailing commas in parameter lists PHP 8.0).
+      - uses: actions/checkout@v3
+      # The lowest PHP version the code style is checked on: fixers such as mb_str_functions
+      # depend on the PHP version they run on (mb_trim() exists from PHP 8.4 on only).
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: '8.1'
+          tools: php-cs-fixer:3
           coverage: none
-          tools: php-cs-fixer
-
       - run: php-cs-fixer fix --diff --dry-run

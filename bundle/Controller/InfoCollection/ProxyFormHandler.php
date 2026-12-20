@@ -42,7 +42,7 @@ final class ProxyFormHandler extends Controller
         Handler $handler,
         EventDispatcherInterface $eventDispatcher,
         RefererResolver $refererResolver,
-        ?LoggerInterface $logger = null
+        ?LoggerInterface $logger = null,
     ) {
         /*
          * @readonly

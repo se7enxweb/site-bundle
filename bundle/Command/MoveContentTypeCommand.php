@@ -30,7 +30,7 @@ final class MoveContentTypeCommand extends Command
 
     public function __construct(
         Repository $repository,
-        ContentTypeService $contentTypeService
+        ContentTypeService $contentTypeService,
     ) {
         $this->repository = $repository;
         $this->contentTypeService = $contentTypeService;

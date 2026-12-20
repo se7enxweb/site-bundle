@@ -40,7 +40,7 @@ final class Download extends Controller
         IOServiceInterface $ioImageService,
         TranslatorInterface $translator,
         EventDispatcherInterface $dispatcher,
-        ConfigResolverInterface $configResolver
+        ConfigResolverInterface $configResolver,
     ) {
         $this->site = $site;
         $this->ioFileService = $ioFileService;
