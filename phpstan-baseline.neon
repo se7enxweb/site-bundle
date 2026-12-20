@@ -6,11 +6,6 @@ parameters:
 			path: bundle/Command/BaseMultiprocessCommand.php
 
 		-
-			message: "#^Parameter \\#1 \\$binaryFileId of method Ibexa\\\\Core\\\\IO\\\\IOServiceInterface\\:\\:loadBinaryFile\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: bundle/Controller/Download.php
-
-		-
 			message: "#^Cannot call method error\\(\\) on Psr\\\\Log\\\\LoggerInterface\\|null\\.$#"
 			count: 4
 			path: bundle/Controller/EmbedView/Image.php
