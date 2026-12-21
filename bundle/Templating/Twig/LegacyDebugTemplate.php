@@ -37,6 +37,11 @@ class LegacyDebugTemplate extends BaseDebugTemplate
      *
      * @param array<string, mixed> $context
      * @param array<string, mixed> $blocks
+     *
+     * @return iterable<string>
      */
-    protected function doDisplay(array $context, array $blocks = []) {}
+    protected function doDisplay(array $context, array $blocks = [])
+    {
+        return [];
+    }
 }
