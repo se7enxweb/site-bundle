@@ -32,5 +32,16 @@ class LegacyDebugTemplate extends BaseDebugTemplate
         return [];
     }
 
-    protected function doDisplay(array $context, array $blocks = []): void {}
+    /**
+     * Without a return type, like the compiled templates of Twig before 3.12 that extend this class.
+     *
+     * @param array<string, mixed> $context
+     * @param array<string, mixed> $blocks
+     *
+     * @return iterable<string>
+     */
+    protected function doDisplay(array $context, array $blocks = [])
+    {
+        return [];
+    }
 }
