@@ -1,0 +1,35 @@
+name: PHP lint
+
+on:
+  push:
+    branches: [3.3.x]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # composer.json declares ^7.4 || ^8.0: every file must parse on each of them
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer
+      - name: Every PHP file parses
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n 1 php -l > "$RUNNER_TEMP/lint.log" 2>&1 || true
+          if grep -vE '^No syntax errors' "$RUNNER_TEMP/lint.log" | grep -q .; then
+            grep -vE '^No syntax errors' "$RUNNER_TEMP/lint.log"
+            exit 1
+          fi
+      - name: composer validate
+        run: composer validate --no-check-publish --no-check-lock

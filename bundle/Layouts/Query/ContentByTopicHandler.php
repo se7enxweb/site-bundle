@@ -49,7 +49,7 @@ final class ContentByTopicHandler implements QueryTypeHandlerInterface
         LocationService $locationService,
         SectionHandler $sectionHandler,
         ObjectStateHandler $objectStateHandler,
-        ContentProviderInterface $contentProvider,
+        ContentProviderInterface $contentProvider
     ) {
         $this->loadService = $loadService;
         $this->findService = $findService;

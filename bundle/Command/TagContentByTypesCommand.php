@@ -39,7 +39,7 @@ final class TagContentByTypesCommand extends Command
         Repository $repository,
         ContentService $contentService,
         SearchService $searchService,
-        TagsService $tagsService,
+        TagsService $tagsService
     ) {
         $this->repository = $repository;
         $this->contentService = $contentService;
