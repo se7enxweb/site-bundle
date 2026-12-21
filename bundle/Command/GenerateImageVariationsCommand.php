@@ -45,7 +45,7 @@ final class GenerateImageVariationsCommand extends Command
         Repository $repository,
         VariationHandler $variationHandler,
         TagAwareAdapterInterface $cache,
-        ConfigResolverInterface $configResolver,
+        ConfigResolverInterface $configResolver
     ) {
         $this->repository = $repository;
         $this->variationHandler = $variationHandler;

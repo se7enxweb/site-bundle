@@ -57,7 +57,7 @@ abstract class BaseMultiprocessCommand extends Command
     public function __construct(
         string $projectDir,
         ?LoggerInterface $logger = null,
-        ?string $phpPath = null,
+        ?string $phpPath = null
     ) {
         /*
          * @readonly

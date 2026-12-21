@@ -25,7 +25,7 @@ final class UpdateContentAlwaysAvailableCommand extends Command
 
     public function __construct(
         Repository $repository,
-        ContentService $contentService,
+        ContentService $contentService
     ) {
         $this->repository = $repository;
         $this->contentService = $contentService;

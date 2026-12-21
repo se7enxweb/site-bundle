@@ -36,7 +36,7 @@ final class Link implements Converter
         LoadService $loadService,
         RouterInterface $router,
         ConfigResolverInterface $configResolver,
-        ?LoggerInterface $logger = null,
+        ?LoggerInterface $logger = null
     ) {
         /*
          * @readonly
