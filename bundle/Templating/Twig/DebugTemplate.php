@@ -37,7 +37,11 @@ class DebugTemplate extends Template
         // when comments appear before doctype declaration.
         $templateResult = implode('', [...parent::yield($context, $blocks)]);
 
-        $templateName = mb_trim($this->fileSystem->makePathRelative($this->getSourceContext()->getPath(), dirname((string) getcwd())), '/');
+        // A template which was not read from a file, e.g. one of the legacy kernel, has no path
+        $templatePath = $this->getSourceContext()->getPath();
+        $templateName = $templatePath !== ''
+            ? mb_trim($this->fileSystem->makePathRelative($templatePath, dirname((string) getcwd())), '/')
+            : '';
         $isHtmlTemplate = str_ends_with($templateName, 'html.twig');
         $templateName = $isHtmlTemplate ? $templateName . ' (' . $this->getSourceContext()->getName() . ')' : $templateName;
 
