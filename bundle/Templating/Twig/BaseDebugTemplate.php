@@ -41,7 +41,11 @@ abstract class BaseDebugTemplate extends Template
         $result = parent::yield($context, $blocks);
         $templateResult = implode('', is_array($result) ? $result : iterator_to_array($result, false));
 
-        $templateName = trim($this->fileSystem->makePathRelative($this->getSourceContext()->getPath(), dirname((string) getcwd())), '/');
+        // A template which was not read from a file, e.g. one of the legacy kernel, has no path
+        $templatePath = $this->getSourceContext()->getPath();
+        $templateName = $templatePath !== '' ?
+            trim($this->fileSystem->makePathRelative($templatePath, dirname((string) getcwd())), '/') :
+            '';
         $isHtmlTemplate = substr_compare($templateName, 'html.twig', -mb_strlen('html.twig')) === 0;
         $templateName = $isHtmlTemplate ? $templateName . ' (' . $this->getSourceContext()->getName() . ')' : $templateName;
 
