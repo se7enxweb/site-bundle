@@ -1,4 +1,13 @@
 services:
+    ngsite.command.create_tables:
+        class: Netgen\Bundle\SiteBundle\Command\CreateTablesCommand
+        arguments:
+            - "@doctrine.orm.entity_manager"
+            - '@EzSystems\DoctrineSchema\API\SchemaImporter'
+            - '@=service("kernel").locateResource("@NetgenSiteBundle/Resources/schema/schema.yaml")'
+        tags:
+            - { name: console.command, command: 'ngsite:database:create-tables' }
+
     ngsite.command.generate_image_variations:
         class: Netgen\Bundle\SiteBundle\Command\GenerateImageVariationsCommand
         public: false
