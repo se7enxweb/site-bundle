@@ -77,3 +77,10 @@ services:
             - "@ibexa.api.service.content"
         tags:
             - { name: kernel.event_subscriber }
+
+    ngsite.installer.build_schema:
+        class: Netgen\Bundle\SiteBundle\Installer\BuildSchemaListener
+        arguments:
+            - '@=service("kernel").locateResource("@NetgenSiteBundle/Resources/schema/schema.yaml")'
+        tags:
+            - { name: kernel.event_subscriber }
