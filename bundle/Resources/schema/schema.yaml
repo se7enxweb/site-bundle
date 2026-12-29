@@ -1,0 +1,6 @@
+tables:
+    nguser_setting:
+        id:
+            user_id: { type: integer, nullable: false, options: { default: '0' } }
+        fields:
+            is_activated: { type: integer, nullable: false, options: { default: '0' } }
