@@ -83,7 +83,7 @@ final class BundleTablesTest extends TestCase
 
         self::assertSame(
             '14:1,21:1',
-            $this->connection->fetchOne("SELECT group_concat(user_id || ':' || is_activated) FROM nguser_setting")
+            $this->connection->fetchOne("SELECT group_concat(user_id || ':' || is_activated) FROM nguser_setting"),
         );
     }
 
