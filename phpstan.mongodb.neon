@@ -7,3 +7,8 @@ parameters:
         - bundle/MongoDb
 
     excludePaths!:
+        analyse: []
+        analyseAndScan: []
+
+    # Most of the exceptions in phpstan.neon are for other files
+    reportUnmatchedIgnoredErrors: false
