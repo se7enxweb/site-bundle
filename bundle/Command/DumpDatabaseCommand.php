@@ -41,6 +41,12 @@ final class DumpDatabaseCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        /** @var array<string, mixed> $parameters with one of the Platform, the address of a MongoDB database */
+        $parameters = $this->connection->getParams();
+        if (isset($parameters['mongodb_url'])) {
+            throw new RuntimeException('This command dumps MySQL databases only. Use mongodump for a MongoDB database.');
+        }
+
         $filePath = getcwd() . DIRECTORY_SEPARATOR . mb_trim($input->getArgument('file'), '/');
         $targetDirectory = dirname($filePath);
         $fileName = basename($filePath);
