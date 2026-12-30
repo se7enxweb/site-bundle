@@ -38,3 +38,9 @@ This package is not intended to be used standalone, but is instead designed to b
 a base bundle for Netgen sites based on Ibexa, like [Netgen Media Site](https://github.com/netgen/media-site).
 
 Licensed under [GPLv2](LICENSE)
+
+## Copyright
+
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
+The copyright notices of the original authors stay valid.
