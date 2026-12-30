@@ -10,7 +10,7 @@ use Netgen\Bundle\SiteBundle\Entity\NgUserSetting;
 /**
  * @extends \Doctrine\ORM\EntityRepository<\Netgen\Bundle\SiteBundle\Entity\NgUserSetting>
  */
-final class NgUserSettingRepository extends EntityRepository
+class NgUserSettingRepository extends EntityRepository
 {
     /**
      * Returns if user specified by $userId is activated.

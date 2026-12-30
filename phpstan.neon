@@ -6,6 +6,10 @@ includes:
     - vendor/phpstan/phpstan-symfony/rules.neon
 
 parameters:
+    # These need a core that stores on MongoDB, see phpstan.mongodb.neon
+    excludePaths:
+        - bundle/MongoDb
+
     ignoreErrors:
         # Symfony
 

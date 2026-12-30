@@ -1,0 +1,19 @@
+# Used when the address of the database is one of MongoDB. Nothing here is created on an SQL database.
+services:
+    ngsite.mongodb.collections:
+        class: Netgen\Bundle\SiteBundle\MongoDb\SiteCollections
+        tags: [ibexa.mongodb.collections]
+
+    ngsite.repository.nguser_setting.mongodb:
+        class: Netgen\Bundle\SiteBundle\MongoDb\UserSettings
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+        tags:
+            - { name: ibexa.mongodb.replaces, service: ngsite.repository.nguser_setting }
+
+    ngsite.repository.user_accountkey.mongodb:
+        class: Netgen\Bundle\SiteBundle\MongoDb\UserAccountKeys
+        arguments:
+            - '@Ibexa\Core\Persistence\Legacy\MongoDb\Storage'
+        tags:
+            - { name: ibexa.mongodb.replaces, service: ngsite.repository.user_accountkey }
