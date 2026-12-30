@@ -14,7 +14,7 @@ use function time;
 /**
  * @extends \Doctrine\ORM\EntityRepository<\Netgen\Bundle\SiteBundle\Entity\UserAccountKey>
  */
-final class UserAccountKeyRepository extends EntityRepository
+class UserAccountKeyRepository extends EntityRepository
 {
     /**
      * Creates a user account key.

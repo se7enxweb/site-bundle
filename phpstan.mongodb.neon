@@ -1,0 +1,14 @@
+# The files for MongoDB, with a core that has the storage on MongoDB. phpstan.neon leaves them out.
+includes:
+    - phpstan.neon
+
+parameters:
+    paths:
+        - bundle/MongoDb
+
+    excludePaths!:
+        analyse: []
+        analyseAndScan: []
+
+    # Most of the exceptions in phpstan.neon are for other files
+    reportUnmatchedIgnoredErrors: false

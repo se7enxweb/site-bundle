@@ -6,6 +6,7 @@ namespace Netgen\Bundle\SiteBundle\DependencyInjection;
 
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware\ConfigurationProcessor;
 use Ibexa\Bundle\Core\DependencyInjection\Configuration\SiteAccessAware\ContextualizerInterface;
+use Ibexa\Core\Base\Container\Compiler\Storage\Legacy\MongoDbServicesPass;
 use Netgen\Bundle\LayoutsBundle\NetgenLayoutsBundle;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Loader\DelegatingLoader;
@@ -18,6 +19,7 @@ use Symfony\Component\DependencyInjection\Loader\GlobFileLoader;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use Symfony\Component\Yaml\Yaml;
 
+use function class_exists;
 use function count;
 use function file_get_contents;
 use function in_array;
@@ -50,6 +52,11 @@ final class NetgenSiteExtension extends Extension implements PrependExtensionInt
         $loader->load('info_collection.yaml');
         $loader->load('services.yaml');
         $loader->load('services/**/*.yaml', 'glob');
+
+        // Older versions of core store in SQL databases only
+        if (class_exists(MongoDbServicesPass::class)) {
+            $loader->load('mongodb.yaml');
+        }
 
         /** @var array<class-string> $activatedBundles */
         $activatedBundles = $container->getParameter('kernel.bundles');
