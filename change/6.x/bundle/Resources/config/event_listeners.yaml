@@ -93,7 +93,5 @@ services:
 
     # The class name is the version Doctrine records
     Netgen\Bundle\SiteBundle\Migration\CreateTablesMigration:
-        arguments:
-            $tableStatements: '@ngsite.installer.table_statements'
         tags:
             - { name: ibexa.doctrine_migrations.migration }

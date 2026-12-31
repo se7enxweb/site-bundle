@@ -5,13 +5,11 @@ declare(strict_types=1);
 namespace Netgen\Bundle\SiteBundle\Migration;
 
 use DateTimeImmutable;
-use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Schema;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\AbstractSqlMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationInterface;
-use Ibexa\Contracts\DoctrineMigrations\Migrations\MigrationRunContext;
+use Ibexa\DoctrineSchema\Importer\SchemaImporter;
 use Netgen\Bundle\SiteBundle\Installer\TableStatements;
-use Psr\Log\LoggerInterface;
 
 /**
  * The installer of the Platform runs the migrations of all packages. Unlike the one of version 5, it does not create the
@@ -19,14 +17,7 @@ use Psr\Log\LoggerInterface;
  */
 final class CreateTablesMigration extends AbstractSqlMigration implements IbexaMigrationInterface
 {
-    public function __construct(
-        Connection $connection,
-        LoggerInterface $logger,
-        MigrationRunContext $migrationRunContext,
-        private readonly TableStatements $tableStatements,
-    ) {
-        parent::__construct($connection, $logger, $migrationRunContext);
-    }
+    private const SCHEMA = __DIR__ . '/../Resources/schema/schema.yaml';
 
     public function getDescription(): string
     {
@@ -46,7 +37,8 @@ final class CreateTablesMigration extends AbstractSqlMigration implements IbexaM
     public function up(Schema $schema): void
     {
         // A project may have the table already, from the command of the bundle or from version 5
-        foreach ($this->tableStatements->get($this->platform, $schema->hasTable(...)) as $statements) {
+        $tables = (new TableStatements(new SchemaImporter(), self::SCHEMA))->get($this->platform, $schema->hasTable(...));
+        foreach ($tables as $statements) {
             foreach ($statements as $statement) {
                 $this->addSql($statement);
             }
