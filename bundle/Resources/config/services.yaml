@@ -52,6 +52,7 @@ services:
         class: Netgen\Bundle\SiteBundle\Core\EventListener\CreateUserListener
         arguments:
             - "@ngsite.repository.nguser_setting"
+            - "@logger"
         tags:
             - { name: kernel.event_subscriber }
 
