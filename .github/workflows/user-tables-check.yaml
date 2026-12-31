@@ -1,0 +1,51 @@
+name: Tables for users
+on: push
+permissions:
+    contents: read
+jobs:
+    check:
+        name: ${{ matrix.branch }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {branch: 5.0.x, php: '8.3'}
+                    - {branch: 5.1.x, php: '8.4'}
+                    - {branch: 6.x, php: '8.4'}
+                    - {branch: 3.x, php: '8.2'}
+        steps:
+            - uses: actions/checkout@v4
+              with: {path: change}
+            - uses: actions/checkout@v4
+              with: {path: b, ref: '${{ matrix.branch }}'}
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_sqlite, mongodb'}
+            - name: Install
+              working-directory: b
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer config --no-plugins allow-plugins true
+                  composer update --no-interaction --no-progress --no-scripts 2>&1 | tail -15
+                  git checkout composer.json
+            - name: New tests with the source as it is (has to fail)
+              working-directory: b
+              run: |
+                  mkdir -p tests/EventListener; cp ../change/change/${{ matrix.branch }}/tests/EventListener/*.php tests/EventListener/
+                  if vendor/bin/phpunit tests/EventListener; then echo '::error::passes without the change'; exit 1; fi
+            - name: With the change
+              working-directory: b
+              if: always()
+              run: |
+                  cp -r ../change/change/${{ matrix.branch }}/. .
+                  git status --short
+                  vendor/bin/phpunit
+            - name: Static analysis
+              working-directory: b
+              if: always()
+              run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G --error-format=raw
+            - name: Style
+              working-directory: b
+              if: always()
+              run: PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix --dry-run --diff
