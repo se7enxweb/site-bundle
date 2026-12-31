@@ -89,3 +89,16 @@ services:
             - '@=service("kernel").locateResource("@NetgenSiteBundle/Resources/schema/schema.yaml")'
         tags:
             - { name: kernel.event_subscriber }
+
+    ngsite.installer.table_statements:
+        class: Netgen\Bundle\SiteBundle\Installer\TableStatements
+        arguments:
+            - '@Ibexa\Contracts\DoctrineSchema\SchemaImporterInterface'
+            - '@=service("kernel").locateResource("@NetgenSiteBundle/Resources/schema/schema.yaml")'
+
+    # The class name is the version Doctrine records
+    Netgen\Bundle\SiteBundle\Migration\CreateTablesMigration:
+        arguments:
+            $tableStatements: '@ngsite.installer.table_statements'
+        tags:
+            - { name: ibexa.doctrine_migrations.migration }
