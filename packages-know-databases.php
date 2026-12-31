@@ -30,8 +30,13 @@ use Doctrine\Migrations\Exception\SkipMigration;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationInterface;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\IbexaMigrationTag;
 use Ibexa\Contracts\DoctrineMigrations\Migrations\SqlPlatform;
+use Ibexa\Contracts\DoctrineSchema\Builder\SchemaBuilderInterface;
+use Ibexa\Contracts\DoctrineSchema\Event\SchemaBuilderEvent;
+use Ibexa\Contracts\DoctrineSchema\SchemaBuilderEvents;
+use Ibexa\DoctrineSchema\Builder\SchemaBuilder;
 use Ibexa\DoctrineSchema\Importer\SchemaImporter;
 use Psr\Log\NullLogger;
+use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
@@ -62,8 +67,12 @@ function platform(SqlPlatform $database): AbstractPlatform
     };
 }
 
-/** @return array{?string, int, ?string, list<string>} why it stopped, the tables it creates, an error that is not about the database, the SQL */
-function run(string $class, SqlPlatform $database): array
+/**
+ * @param list<string> $yamlFiles of the package, for a migration that asks for the schema builder
+ *
+ * @return array{?string, int, ?string, list<string>} why it stopped, the tables it creates, an error that is not about the database, the SQL
+ */
+function run(string $class, SqlPlatform $database, array $yamlFiles): array
 {
     PretendedConnection::$pretended = platform($database);
     $connection = DriverManager::getConnection(
@@ -75,7 +84,22 @@ function run(string $class, SqlPlatform $database): array
         $native->sqliteCreateFunction('to_regclass', static fn (): mixed => null);
     }
     $stopped = $error = null;
-    $migration = new $class($connection, new NullLogger());
+    $arguments = [$connection, new NullLogger()];
+    foreach (array_slice((new ReflectionMethod($class, '__construct'))->getParameters(), 2) as $parameter) {
+        if ((string)$parameter->getType() === SchemaBuilderInterface::class) {
+            $dispatcher = new EventDispatcher();
+            $dispatcher->addListener(
+                SchemaBuilderEvents::BUILD_SCHEMA,
+                static function (SchemaBuilderEvent $event) use ($yamlFiles): void {
+                    foreach (schemaFiles($yamlFiles) as $file) {
+                        $event->getSchemaBuilder()->importSchemaFromFile($file);
+                    }
+                }
+            );
+            $arguments[$parameter->getName()] = new SchemaBuilder($dispatcher, new SchemaImporter());
+        }
+    }
+    $migration = new $class(...$arguments);
     try {
         $migration->up(new Schema());
     } catch (SkipMigration) {
@@ -142,16 +166,27 @@ function isTagged(string $class, array $files): bool
 /**
  * @param list<string> $files
  *
+ * @return list<string>
+ */
+function schemaFiles(array $files): array
+{
+    return array_values(array_filter(
+        $files,
+        static fn (string $file): bool => preg_match('/^tables:/m', (string)file_get_contents($file)) === 1
+    ));
+}
+
+/**
+ * @param list<string> $files
+ *
  * @return list<string> the tables in the schema files of a package
  */
 function declaredTables(array $files): array
 {
     $tables = [];
-    foreach ($files as $file) {
-        if (preg_match('/^tables:/m', (string)file_get_contents($file)) === 1) {
-            foreach ((new SchemaImporter())->importFromFile($file)->getTables() as $table) {
-                $tables[] = $table->getObjectName()->toString();
-            }
+    foreach (schemaFiles($files) as $file) {
+        foreach ((new SchemaImporter())->importFromFile($file)->getTables() as $table) {
+            $tables[] = $table->getObjectName()->toString();
         }
     }
 
@@ -223,7 +258,7 @@ foreach ($installed as $package) {
     sort($classes);
     foreach ($classes as $class) {
         ++$checked;
-        [$stoppedOnMySql, $tablesOnMySql, , $sql] = run($class, SqlPlatform::MYSQL);
+        [$stoppedOnMySql, $tablesOnMySql, , $sql] = run($class, SqlPlatform::MYSQL, $yamlFiles);
         if (isTagged($class, [...$phpFiles, ...$yamlFiles])) {
             array_push($created, ...$sql);
         } elseif (is_subclass_of($class, IbexaMigrationInterface::class)) {
@@ -231,7 +266,7 @@ foreach ($installed as $package) {
             echo "FAIL {$package['name']} {$package['version']}, $class: has no tag, so the installer does not run it\n";
         }
         foreach (SqlPlatform::all() as $database) {
-            [$stopped, $tables] = run($class, $database);
+            [$stopped, $tables] = run($class, $database, $yamlFiles);
             $problem = match (true) {
                 $stopped !== null && ($stoppedOnMySql === null || str_contains($stopped, 'none of these')) => $stopped,
                 $tables < $tablesOnMySql => "creates $tables of $tablesOnMySql tables",

@@ -34,3 +34,10 @@ jobs:
           test -d project/vendor/se7enxweb/site-bundle/bundle || exit 0
           mv project/vendor/se7enxweb/site-bundle/bundle old; cp -r check/changed-bundle project/vendor/se7enxweb/site-bundle/bundle
           php check/packages-know-databases.php project || true
+      - name: With the new enhanced selection as well
+        working-directory: project
+        run: |
+          test -d vendor/se7enxweb/site-bundle || exit 0
+          composer update --no-progress --no-scripts se7enxweb/enhanced-selection-bundle > ../u.txt 2>&1 || { tail -20 ../u.txt; exit 1; }
+          composer show se7enxweb/enhanced-selection-bundle | grep ^versions
+          php ../check/packages-know-databases.php . || true
