@@ -7,7 +7,6 @@ namespace Netgen\Bundle\SiteBundle\Tests\Installer;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Ibexa\Contracts\DoctrineMigrations\Migrations\MigrationRunContext;
 use Ibexa\DoctrineSchema\Builder\SchemaBuilder;
 use Ibexa\DoctrineSchema\Importer\SchemaImporter;
 use Netgen\Bundle\SiteBundle\Command\CreateTablesCommand;
@@ -112,12 +111,7 @@ final class BundleTablesTest extends TestCase
 
     private function runMigration(): int
     {
-        $migration = new CreateTablesMigration(
-            $this->connection,
-            new NullLogger(),
-            new MigrationRunContext(),
-            new TableStatements(new SchemaImporter(), self::SCHEMA),
-        );
+        $migration = new CreateTablesMigration($this->connection, new NullLogger());
         $migration->up($this->connection->createSchemaManager()->introspectSchema());
         foreach ($migration->getSql() as $query) {
             $this->connection->executeStatement($query->getStatement());
