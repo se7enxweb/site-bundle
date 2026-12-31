@@ -11,10 +11,10 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - {branch: 5.0.x, php: '8.3'}
-                    - {branch: 5.1.x, php: '8.4'}
-                    - {branch: 6.x, php: '8.4'}
-                    - {branch: 3.x, php: '8.2'}
+                    - {branch: 5.0.x, php: '8.4', sf: 7.4.0}
+                    - {branch: 5.1.x, php: '8.4', sf: 7.4.0}
+                    - {branch: 6.x, php: '8.5', sf: 7.4.0}
+                    - {branch: 3.x, php: '8.2', sf: 5.4.0}
         steps:
             - uses: actions/checkout@v4
               with: {path: change}
@@ -26,26 +26,27 @@ jobs:
               working-directory: b
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
-                  composer config --no-plugins allow-plugins true
-                  composer update --no-interaction --no-progress --no-scripts 2>&1 | tail -15
+                  composer global config --no-plugins allow-plugins.symfony/flex true; composer global require -q --no-scripts symfony/flex
+                  composer config extra.symfony.require '~${{ matrix.sf }}'
+                  composer update --prefer-dist --no-progress > ../u.txt 2>&1 || { tail -40 ../u.txt; exit 1; }
                   git checkout composer.json
             - name: New tests with the source as it is (has to fail)
               working-directory: b
               run: |
                   mkdir -p tests/EventListener; cp ../change/change/${{ matrix.branch }}/tests/EventListener/*.php tests/EventListener/
-                  if vendor/bin/phpunit tests/EventListener; then echo '::error::passes without the change'; exit 1; fi
+                  test -x vendor/bin/phpunit; if vendor/bin/phpunit tests/EventListener; then echo '::error::passes without the change'; exit 1; fi
             - name: With the change
               working-directory: b
-              if: always()
+              if: ${{ !cancelled() }}
               run: |
                   cp -r ../change/change/${{ matrix.branch }}/. .
                   git status --short
                   vendor/bin/phpunit
             - name: Static analysis
               working-directory: b
-              if: always()
-              run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G --error-format=raw
+              if: ${{ !cancelled() }}
+              run: composer phpstan
             - name: Style
               working-directory: b
-              if: always()
-              run: PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix --dry-run --diff
+              if: ${{ !cancelled() }}
+              run: if test -x vendor/bin/php-cs-fixer; then PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none; else echo "no style tool in this branch"; fi
