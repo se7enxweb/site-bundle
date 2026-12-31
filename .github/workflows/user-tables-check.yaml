@@ -1,0 +1,65 @@
+name: Tables for users
+on: push
+permissions:
+    contents: read
+jobs:
+    check:
+        name: ${{ matrix.branch }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {branch: 5.0.x, php: '8.4', sf: 7.4.0}
+                    - {branch: 5.1.x, php: '8.4', sf: 7.4.0}
+                    - {branch: 6.x, php: '8.5', sf: 7.4.0}
+                    - {branch: 3.x, php: '8.2', sf: 5.4.0}
+        services:
+            postgres:
+                image: postgres:17
+                env: {POSTGRES_PASSWORD: postgres}
+                ports: ['5432:5432']
+                options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+        steps:
+            - uses: actions/checkout@v4
+              with: {path: change}
+            - uses: actions/checkout@v4
+              with: {path: b, ref: '${{ matrix.branch }}'}
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_sqlite, pdo_pgsql, mongodb'}
+            - run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+            - name: Install
+              working-directory: b
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer global config --no-plugins allow-plugins.symfony/flex true; composer global require -q --no-scripts symfony/flex
+                  composer config extra.symfony.require '~${{ matrix.sf }}'
+                  composer update --prefer-dist --no-progress > ../u.txt 2>&1 || { tail -40 ../u.txt; exit 1; }
+                  git checkout composer.json
+            - name: New tests with the source as it is (has to fail)
+              working-directory: b
+              run: |
+                  mkdir -p tests/EventListener; cp ../change/change/${{ matrix.branch }}/tests/EventListener/*.php tests/EventListener/
+                  test -x vendor/bin/phpunit; bad=0
+                  for h in '' 127.0.0.1; do
+                      if [ -n "$h" ]; then export USER_TABLES_POSTGRESQL=$h; echo '=== PostgreSQL'; fi
+                      if vendor/bin/phpunit tests/EventListener; then echo '::error::passes without the change'; bad=1; fi
+                  done; exit $bad
+            - name: With the change
+              working-directory: b
+              if: ${{ !cancelled() }}
+              run: |
+                  cp -r ../change/change/${{ matrix.branch }}/. .
+                  git status --short
+                  vendor/bin/phpunit
+                  USER_TABLES_POSTGRESQL=127.0.0.1 vendor/bin/phpunit tests/EventListener
+            - name: Static analysis
+              working-directory: b
+              if: ${{ !cancelled() }}
+              run: composer phpstan
+            - name: Style
+              continue-on-error: true
+              working-directory: b
+              if: ${{ !cancelled() }}
+              run: if test -x vendor/bin/php-cs-fixer; then PHP_CS_FIXER_IGNORE_ENV=1 vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none; else echo "no style tool in this branch"; fi
