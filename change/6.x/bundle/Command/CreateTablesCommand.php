@@ -43,14 +43,9 @@ final class CreateTablesCommand extends Command
     {
         // The connection the entities of the bundle use
         $connection = $this->entityManager->getConnection();
-        $schemaManager = $connection->createSchemaManager();
         $dumpSql = $input->getOption('dump-sql') === true;
 
-        $tables = $this->tableStatements->get(
-            $connection->getDatabasePlatform(),
-            static fn (string $name): bool => $schemaManager->tablesExist([$name]),
-        );
-        foreach ($tables as $name => $statements) {
+        foreach ($this->tableStatements->get($connection) as $name => $statements) {
             if ($statements === []) {
                 $output->writeln(sprintf('<comment>%s exists, nothing changed</comment>', $name));
 

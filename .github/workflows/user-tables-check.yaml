@@ -42,6 +42,10 @@ jobs:
               run: |
                   mkdir -p tests/EventListener; cp ../change/change/${{ matrix.branch }}/tests/EventListener/*.php tests/EventListener/
                   test -x vendor/bin/phpunit; bad=0
+                  if [ '${{ matrix.branch }}' != 6.x ]; then
+                      cp ../change/change/${{ matrix.branch }}/tests/Installer/*.php tests/Installer/
+                      if vendor/bin/phpunit --filter SchemaFilter tests/Installer; then echo '::error::the filter test passes without the change'; bad=1; fi
+                  fi
                   for h in '' 127.0.0.1; do
                       if [ -n "$h" ]; then export USER_TABLES_POSTGRESQL=$h; echo '=== PostgreSQL'; fi
                       if vendor/bin/phpunit tests/EventListener; then echo '::error::passes without the change'; bad=1; fi
