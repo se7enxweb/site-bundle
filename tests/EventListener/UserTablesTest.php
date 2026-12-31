@@ -8,7 +8,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Events;
 use Doctrine\ORM\Mapping\Driver\SimplifiedXmlDriver;
 use Doctrine\ORM\ORMSetup;
 use Ibexa\Contracts\Core\Repository\Events\User\CreateUserEvent;
@@ -19,21 +18,31 @@ use Netgen\Bundle\SiteBundle\Entity\NgUserSetting;
 use Netgen\Bundle\SiteBundle\Entity\Repository\NgUserSettingRepository;
 use Netgen\Bundle\SiteBundle\Entity\Repository\UserAccountKeyRepository;
 use Netgen\Bundle\SiteBundle\Entity\UserAccountKey;
-use Netgen\Bundle\SiteBundle\EventListener\UserAccountKeyTableListener;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
 use Stringable;
 
+use function getenv;
 use function sprintf;
 
 final class UserTablesTest extends TestCase
 {
     private Connection $connection;
 
+    private EntityManagerInterface $entityManager;
+
     protected function setUp(): void
     {
-        $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        // The host of a PostgreSQL server, where a failed statement spoils a transaction. Otherwise a database in the memory
+        $host = getenv('USER_TABLES_POSTGRESQL');
+        $this->connection = DriverManager::getConnection(
+            $host === false
+                ? ['driver' => 'pdo_sqlite', 'memory' => true]
+                : ['driver' => 'pdo_pgsql', 'host' => $host, 'user' => 'postgres', 'password' => 'postgres', 'dbname' => 'postgres'],
+        );
+        foreach (['nguser_setting', 'ibexa_user_accountkey', 'other_table'] as $table) {
+            $this->connection->executeStatement('DROP TABLE IF EXISTS ' . $table);
+        }
     }
 
     public function testNewUserIsRemembered(): void
@@ -52,15 +61,32 @@ final class UserTablesTest extends TestCase
         self::assertStringContainsString('ngsite:database:create-tables', $messages[0]);
     }
 
+    public function testMissingTableLeavesTheTransactionOfTheCallerAlone(): void
+    {
+        $this->connection->executeStatement('CREATE TABLE other_table (id INTEGER PRIMARY KEY)');
+        $this->connection->beginTransaction();
+        $this->connection->executeStatement('INSERT INTO other_table (id) VALUES (1)');
+
+        self::assertCount(1, $this->createUser(true));
+
+        $this->connection->executeStatement('INSERT INTO other_table (id) VALUES (2)');
+        $this->connection->commit();
+        self::assertSame(2, (int) $this->connection->fetchOne('SELECT COUNT(*) FROM other_table'));
+        self::assertTrue($this->entityManager->isOpen());
+    }
+
     public function testDisabledUserIsNotRemembered(): void
     {
         self::assertSame([], $this->createUser(false));
     }
 
-    #[DataProvider('provideTableNames')]
-    public function testKeysAreInTheTableOfTheKernel(string $table): void
+    public function testKeysAreInTheTableOfTheKernel(): void
     {
-        $this->createKeyTable($table);
+        $this->connection->executeStatement(sprintf(
+            "CREATE TABLE ibexa_user_accountkey (id %s, hash_key VARCHAR(32) DEFAULT '' NOT NULL, "
+            . '"time" INTEGER DEFAULT 0 NOT NULL, user_id INTEGER DEFAULT 0 NOT NULL)',
+            getenv('USER_TABLES_POSTGRESQL') === false ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'SERIAL PRIMARY KEY',
+        ));
         $repository = $this->getEntityManager()->getRepository(UserAccountKey::class);
         self::assertInstanceOf(UserAccountKeyRepository::class, $repository);
 
@@ -69,37 +95,10 @@ final class UserTablesTest extends TestCase
 
         self::assertNull($repository->getByHash('wrong'));
         self::assertSame(42, $repository->getByHash($key->getHash())?->getUserId());
-        self::assertSame(1, (int) $this->connection->fetchOne(sprintf('SELECT COUNT(*) FROM %s', $table)));
+        self::assertSame(1, (int) $this->connection->fetchOne('SELECT COUNT(*) FROM ibexa_user_accountkey'));
 
         $repository->removeByHash($key->getHash());
         self::assertNull($repository->getByHash($key->getHash()));
-    }
-
-    public static function provideTableNames(): iterable
-    {
-        yield 'current name' => ['ibexa_user_accountkey'];
-
-        yield 'earlier name' => ['ezuser_accountkey'];
-    }
-
-    public function testCurrentNameWinsWhenBothTablesExist(): void
-    {
-        $this->createKeyTable('ezuser_accountkey');
-        $this->createKeyTable('ibexa_user_accountkey');
-
-        self::assertSame(
-            'ibexa_user_accountkey',
-            $this->getEntityManager()->getClassMetadata(UserAccountKey::class)->getTableName(),
-        );
-    }
-
-    private function createKeyTable(string $table): void
-    {
-        $this->connection->executeStatement(sprintf(
-            "CREATE TABLE %s (id INTEGER PRIMARY KEY AUTOINCREMENT, hash_key VARCHAR(32) DEFAULT '' NOT NULL, "
-            . "'time' INTEGER DEFAULT 0 NOT NULL, user_id INTEGER DEFAULT 0 NOT NULL)",
-            $table,
-        ));
     }
 
     /**
@@ -120,7 +119,8 @@ final class UserTablesTest extends TestCase
         $user = $this->createStub(User::class);
         $user->method('__get')->willReturnMap([['enabled', $enabled], ['id', 42]]);
 
-        $repository = $this->getEntityManager()->getRepository(NgUserSetting::class);
+        $this->entityManager = $this->getEntityManager();
+        $repository = $this->entityManager->getRepository(NgUserSetting::class);
         self::assertInstanceOf(NgUserSettingRepository::class, $repository);
 
         (new CreateUserListener($repository, $logger))->onCreateUser(
@@ -138,7 +138,6 @@ final class UserTablesTest extends TestCase
         );
         $configuration->enableNativeLazyObjects(true);
         $entityManager = new EntityManager($this->connection, $configuration);
-        $entityManager->getEventManager()->addEventListener(Events::loadClassMetadata, new UserAccountKeyTableListener());
 
         return $entityManager;
     }

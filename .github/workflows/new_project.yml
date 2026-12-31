@@ -21,13 +21,11 @@ jobs:
       matrix:
         include:
           - { project: exponential-platform-legacy, type: exponential-oss, database: sqlite, state: published, ref: 6.x }
-          - { project: exponential-platform-legacy, type: exponential-oss, database: sqlite, state: change, ref: 6.x }
-          - { project: exponential-platform-legacy, type: exponential-oss, database: mysql, state: change, ref: 6.x }
+          - { project: exponential-platform-legacy, type: exponential-oss, database: mysql, state: published, ref: 6.x }
+          - { project: exponential-platform-legacy, type: exponential-oss, database: postgresql, state: published, ref: 6.x }
           - { project: exponential-platform-legacy, type: exponential-oss, database: postgresql, state: change, ref: 6.x }
           - { project: exponential-platform-nexus, type: exponential-media, database: sqlite, state: published, ref: 6.x }
-          - { project: exponential-platform-nexus, type: exponential-media, database: sqlite, state: change, ref: 6.x }
           - { project: exponential-platform-nexus, type: exponential-media, database: mysql, state: change, ref: 6.x }
-          - { project: exponential-platform-nexus, type: exponential-media, database: postgresql, state: change, ref: 6.x }
           - { project: exponential-platform-dxp-starter, type: exponential-oss, database: sqlite, state: list, ref: 2.x }
     env:
       COMPOSER_NO_INTERACTION: '1'
@@ -47,6 +45,8 @@ jobs:
           extensions: gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
           ini-values: memory_limit=-1
           coverage: none
+      - name: Keep the security check of Composer on
+        run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Start MySQL
         if: matrix.database == 'mysql'
@@ -107,20 +107,37 @@ jobs:
 
       - name: Add the table to a project installed without it
         working-directory: project
-        if: ${{ !cancelled() && matrix.state != 'list' }}
+        if: matrix.state == 'change'
         run: |
-          if [ ${{ matrix.state }} = change ]; then
-              php bin/console doctrine:query:sql 'DROP TABLE nguser_setting'
-          fi
+          php bin/console doctrine:query:sql 'DROP TABLE nguser_setting'
+          php ../bundle/tests/NewProject/create_user.php --without-table
           php bin/console ngsite:database:create-tables
           php ../bundle/tests/NewProject/create_user.php
           php bin/console ngsite:database:create-tables | grep 'nguser_setting exists, nothing changed'
-          if [ ${{ matrix.state }} = change ]; then
-              echo '--- the update of a project whose migration is not recorded, table missing, then table there'
-              for table in missing there; do
-                  if [ $table = missing ]; then php bin/console doctrine:query:sql 'DROP TABLE nguser_setting'; fi
-                  php bin/console ibexa:doctrine:migrations:version 'Netgen\Bundle\SiteBundle\Migration\CreateTablesMigration' --delete --no-interaction
-                  php bin/console ibexa:doctrine:migrations:migrate --no-interaction
-                  php ../bundle/tests/NewProject/create_user.php
-              done
-          fi
+
+      - name: The project as it is at v6.0.2, the command, then the update
+        working-directory: project
+        if: ${{ !cancelled() && matrix.state == 'published' }}
+        run: |
+          set -x
+          user='php ../bundle/tests/NewProject/create_user.php'
+          migrate='php bin/console ibexa:doctrine:migrations:migrate --no-interaction'
+          version='Netgen\Bundle\SiteBundle\Migration\CreateTablesMigration'
+          echo '--- the command of v6.0.2'
+          php bin/console ngsite:database:create-tables
+          $user
+          php bin/console doctrine:query:sql 'DROP TABLE nguser_setting'
+          echo '--- the update, the table is missing'
+          mv vendor/se7enxweb/site-bundle "$RUNNER_TEMP/published"; cp -r ../bundle vendor/se7enxweb/site-bundle
+          php bin/console cache:clear
+          $user --without-table
+          $migrate
+          $user
+          php bin/console doctrine:query:sql 'SELECT COUNT(*) AS remembered FROM nguser_setting'
+          echo '--- a second time'
+          $migrate
+          echo '--- the table is there, the migration is not recorded'
+          php bin/console ibexa:doctrine:migrations:version "$version" --delete --no-interaction
+          $migrate
+          php bin/console doctrine:query:sql 'SELECT COUNT(*) AS remembered FROM nguser_setting'
+          $migrate

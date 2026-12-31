@@ -78,11 +78,6 @@ services:
         tags:
             - { name: kernel.event_subscriber }
 
-    ngsite.listener.user_accountkey_table:
-        class: Netgen\Bundle\SiteBundle\EventListener\UserAccountKeyTableListener
-        tags:
-            - { name: doctrine.event_listener, event: loadClassMetadata }
-
     ngsite.installer.build_schema:
         class: Netgen\Bundle\SiteBundle\Installer\BuildSchemaListener
         arguments:

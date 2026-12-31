@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\Entity\Repository;
 
+use Doctrine\DBAL\Exception\TableNotFoundException;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\ORM\EntityRepository;
 use Netgen\Bundle\SiteBundle\Entity\NgUserSetting;
 
@@ -12,6 +14,27 @@ use Netgen\Bundle\SiteBundle\Entity\NgUserSetting;
  */
 class NgUserSettingRepository extends EntityRepository
 {
+    /**
+     * Returns if the table exists. A project installed by an earlier version of the bundle may not have it.
+     */
+    public function hasTable(): bool
+    {
+        $connection = $this->getEntityManager()->getConnection();
+        // After a failed statement PostgreSQL gives up the open transaction, which may be one of the caller
+        if ($connection->getDatabasePlatform() instanceof PostgreSQLPlatform) {
+            return $connection->fetchOne("SELECT to_regclass('nguser_setting')") !== null;
+        }
+
+        try {
+            // The schema manager would not see a table that the schema filter of the project hides
+            $connection->fetchOne('SELECT COUNT(*) FROM nguser_setting WHERE user_id = 0');
+        } catch (TableNotFoundException $exception) {
+            return false;
+        }
+
+        return true;
+    }
+
     /**
      * Returns if user specified by $userId is activated.
      */
