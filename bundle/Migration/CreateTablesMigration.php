@@ -37,7 +37,7 @@ final class CreateTablesMigration extends AbstractSqlMigration implements IbexaM
     public function up(Schema $schema): void
     {
         // A project may have the table already, from the command of the bundle or from version 5
-        $tables = (new TableStatements(new SchemaImporter(), self::SCHEMA))->get($this->platform, $schema->hasTable(...));
+        $tables = (new TableStatements(new SchemaImporter(), self::SCHEMA))->get($this->connection);
         foreach ($tables as $statements) {
             foreach ($statements as $statement) {
                 $this->addSql($statement);

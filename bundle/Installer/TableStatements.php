@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\Installer;
 
-use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Table;
 use Ibexa\Contracts\DoctrineSchema\SchemaImporterInterface;
 
@@ -24,35 +24,31 @@ final class TableStatements
     ) {}
 
     /**
-     * @param callable(string): bool $hasTable
-     *
      * @return array<string, list<string>> by the name of the table, empty for one that exists
      */
-    public function get(AbstractPlatform $platform, callable $hasTable): array
+    public function get(Connection $connection): array
     {
         $statements = [];
         foreach ($this->schemaImporter->importFromFile($this->schemaPath)->getTables() as $table) {
             $name = $table->getObjectName()->toString();
-            $statements[$name] = $hasTable($name) ? [] : $this->create($table, $name, $platform, $hasTable);
+            $statements[$name] = TableCheck::exists($connection, $name) ? [] : $this->create($table, $name, $connection);
         }
 
         return $statements;
     }
 
     /**
-     * @param callable(string): bool $hasTable
-     *
      * @return list<string>
      */
-    private function create(Table $table, string $name, AbstractPlatform $platform, callable $hasTable): array
+    private function create(Table $table, string $name, Connection $connection): array
     {
-        $statements = $platform->getCreateTableSQL($table);
+        $statements = $connection->getDatabasePlatform()->getCreateTableSQL($table);
         if ($name !== 'nguser_setting') {
             return $statements;
         }
 
         foreach (self::USER_TABLES as $userTable) {
-            if ($hasTable($userTable)) {
+            if (TableCheck::exists($connection, $userTable)) {
                 // What the bundle writes when an enabled user is created, for those created without the table
                 $statements[] = sprintf(
                     'INSERT INTO nguser_setting (user_id, is_activated) SELECT user_id, 1 FROM %s WHERE is_enabled = 1',
