@@ -1,0 +1,51 @@
+name: Pages for users
+on: push
+permissions:
+    contents: read
+jobs:
+    pages:
+        name: ${{ matrix.repo }} ${{ matrix.branch }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {repo: exponential-platform-nexus, branch: 1.3.0.x, bundle: 5.1.x, type: exponential-media}
+                    - {repo: exponential-platform-legacy, branch: 5.x, bundle: 5.0.x, type: exponential-oss}
+        steps:
+            - uses: actions/checkout@v4
+              with: {path: change}
+            - uses: actions/checkout@v4
+              with: {path: b, ref: '${{ matrix.bundle }}'}
+            - uses: actions/checkout@v4
+              with: {path: p, repository: 'se7enxweb/${{ matrix.repo }}', ref: '${{ matrix.branch }}'}
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '8.4', coverage: none, extensions: 'gd, intl, xsl, pdo_sqlite, sqlite3', ini-values: 'memory_limit=-1'}
+            - name: Install
+              working-directory: p
+              env: {COMPOSER_NO_INTERACTION: 1}
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  printf '%s\n' APP_ENV=dev SERVER_ENVIRONMENT=dev "APP_SECRET=$(openssl rand -hex 16)" 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data.db"' MESSENGER_TRANSPORT_DSN=sync:// MAILER_DSN=null://null SEARCH_ENGINE=legacy > .env.local
+                  mkdir -p config/packages/dev; printf 'webpack_encore:\n    strict_mode: false\n' > config/packages/dev/zz_no_front_end.yaml
+                  composer install --no-progress > ../composer.txt 2>&1 || { tail -30 ../composer.txt; exit 1; }
+                  php bin/console exponential:install --no-interaction ${{ matrix.type }} > ../install.txt 2>&1 || { tail -30 ../install.txt; exit 1; }
+                  composer show se7enxweb/site-bundle | grep -E '^versions'
+            - name: The three states
+              working-directory: p
+              run: |
+                  set +e; C=../change/check; port=8100
+                  tables() { php -r '$d=new PDO("sqlite:var/data.db"); foreach($d->query("SELECT name FROM sqlite_master WHERE type=\"table\" AND (name LIKE \"%accountkey\" OR name LIKE \"nguser%\")") as $r) echo "  table ",$r[0],PHP_EOL;'; }
+                  round() { echo "=== $1"; tables; port=$((port+1)); php $C/user.php on$port 1; php $C/user.php off$port 0
+                      php -S 127.0.0.1:$port -t public > ../server-$port.txt 2>&1 & sleep 3
+                      php $C/pages.php http://127.0.0.1:$port on$port off$port var/data.db; }
+                  round "as published"
+                  rm -rf vendor/se7enxweb/site-bundle/bundle; cp -r ../b/bundle vendor/se7enxweb/site-bundle/bundle; cp -r ../change/change/${{ matrix.bundle }}/bundle/. vendor/se7enxweb/site-bundle/bundle/
+                  composer dump-autoload -q; php bin/console cache:clear > ../cc.txt 2>&1; echo "cache:clear $?"; tail -5 ../cc.txt
+                  round "with the change"; echo "log:"; grep -h 'nguser_setting is missing' var/log/*.log | cut -c1-300 | tail -2
+                  php bin/console ngsite:database:create-tables
+                  php -r '$d=new PDO("sqlite:var/data.db"); $d->exec("ALTER TABLE ibexa_user_accountkey RENAME TO ezuser_accountkey");'
+                  php bin/console cache:clear > /dev/null 2>&1
+                  round "with the change, earlier name of the table"
+                  grep -E 'ERROR|CRITICAL' var/log/dev.log | cut -c1-400 | sort | uniq -c | sort -rn | head -12
