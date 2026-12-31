@@ -1,0 +1,36 @@
+name: Declared tables
+on: push
+permissions:
+  contents: read
+jobs:
+  check:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: exponential-platform-nexus, ref: 6.x }
+          - { project: exponential-platform-legacy, ref: 6.x }
+          - { project: exponential-platform-dxp-starter, ref: 2.x }
+    steps:
+      - uses: actions/checkout@v6
+        with: { path: check }
+      - uses: actions/checkout@v6
+        with: { path: project, repository: 'se7enxweb/${{ matrix.project }}', ref: '${{ matrix.ref }}' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none, extensions: 'gd, intl, xsl, pdo_sqlite, pdo_mysql, pdo_pgsql' }
+      - run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+      - name: Packages of the project
+        working-directory: project
+        run: |
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          composer install --no-progress --no-scripts > ../c.txt 2>&1 || { tail -30 ../c.txt; exit 1; }
+      - name: As published
+        run: php check/packages-know-databases.php project || true
+      - name: With the changed site bundle
+        run: |
+          test -d project/vendor/se7enxweb/site-bundle/bundle || exit 0
+          mv project/vendor/se7enxweb/site-bundle/bundle old; cp -r check/changed-bundle project/vendor/se7enxweb/site-bundle/bundle
+          php check/packages-know-databases.php project || true
