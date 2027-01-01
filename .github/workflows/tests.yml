@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  pull_request: ~
+  workflow_dispatch: ~
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}, SQLite and PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        php: ['8.2', '8.5']
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, intl, xsl, pdo_sqlite, pdo_pgsql
+          coverage: none
+      - name: Keep the security check of Composer on
+        run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+      - name: Install the packages
+        run: |
+          # Flex as a global package: the version of Symfony counts, no recipes are applied
+          composer global config --no-plugins allow-plugins.symfony/flex true
+          composer global require --no-scripts symfony/flex
+          composer config extra.symfony.require '~5.4.0'
+          composer update --prefer-dist --no-progress
+      - run: vendor/bin/phpunit --stop-on-defect
+      - name: The tables of the bundle on PostgreSQL
+        run: vendor/bin/phpunit --stop-on-defect tests/EventListener
+        env:
+          USER_TABLES_POSTGRESQL: 127.0.0.1
