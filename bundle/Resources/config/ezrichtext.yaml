@@ -1,7 +1,7 @@
 custom_tags:
     video:
         template: '@NetgenSite/field_type/ibexa_richtext/custom_tag/video.html.twig'
-        icon: '/bundles/ibexaadminui/img/ibexa-icons.svg#video'
+        icon: '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg#video'
         is_inline: false
         attributes:
             video_service:
@@ -19,7 +19,7 @@ custom_tags:
                 choices: [fit, fill]
     factbox:
         template: '@NetgenSite/field_type/ibexa_richtext/custom_tag/factbox.html.twig'
-        icon: '/bundles/ibexaadminui/img/ibexa-icons.svg#information'
+        icon: '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg#info-circle'
         is_inline: false
         attributes:
             title:
@@ -27,7 +27,7 @@ custom_tags:
                 required: false
     quote:
         template: '@NetgenSite/field_type/ibexa_richtext/custom_tag/quote.html.twig'
-        icon: '/bundles/ibexaadminui/img/ibexa-icons.svg#quote'
+        icon: '/bundles/ibexaadminuiassets/vendors/ids-assets/dist/img/all-icons.svg#quote'
         is_inline: false
         attributes:
             author:
