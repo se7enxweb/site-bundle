@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace Netgen\Bundle\SiteBundle\Templating\Twig;
 
 use Symfony\Component\Filesystem\Filesystem;
+use Throwable;
 use Twig\Template;
 
 use function dirname;
 use function getcwd;
-use function implode;
 use function mb_stripos;
 use function mb_substr;
+use function ob_end_clean;
+use function ob_get_clean;
+use function ob_get_level;
+use function ob_start;
 use function preg_replace;
 use function str_contains;
 use function str_ends_with;
@@ -34,7 +38,7 @@ abstract class BaseDebugTemplate extends Template
         // Get parent result to be able to insert template name as HTML comments if applicable.
         // Layout template name will only appear at the end, to avoid potential quirks with old browsers
         // when comments appear before doctype declaration.
-        $templateResult = implode('', [...parent::yield($context, $blocks)]);
+        $templateResult = $this->collect(parent::yield($context, $blocks));
 
         // A template which was not read from a file, e.g. one of the legacy kernel, has no path
         $templatePath = $this->getSourceContext()->getPath();
@@ -73,6 +77,34 @@ abstract class BaseDebugTemplate extends Template
             }
         } else {
             yield $templateResult;
+        }
+    }
+
+    /**
+     * Returns everything the template gives out, in the right order.
+     *
+     * With the option "use_yield" off, some parts are not yielded but printed directly, for example a component with
+     * content. Without a buffer they would appear before the page.
+     *
+     * @param iterable<mixed> $parts
+     */
+    private function collect(iterable $parts): string
+    {
+        $level = ob_get_level();
+        ob_start();
+
+        try {
+            foreach ($parts as $part) {
+                echo $part;
+            }
+
+            return (string) ob_get_clean();
+        } catch (Throwable $t) {
+            while (ob_get_level() > $level) {
+                ob_end_clean();
+            }
+
+            throw $t;
         }
     }
 }
