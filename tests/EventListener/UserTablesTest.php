@@ -136,8 +136,6 @@ final class UserTablesTest extends TestCase
         $configuration->setMetadataDriverImpl(
             new SimplifiedXmlDriver([__DIR__ . '/../../bundle/Resources/config/doctrine' => 'Netgen\Bundle\SiteBundle\Entity']),
         );
-        $entityManager = new EntityManager($this->connection, $configuration);
-
-        return $entityManager;
+        return new EntityManager($this->connection, $configuration);
     }
 }
