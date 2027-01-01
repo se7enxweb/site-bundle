@@ -6,12 +6,21 @@ namespace Netgen\Bundle\SiteBundle\Entity\Repository;
 
 use Doctrine\ORM\EntityRepository;
 use Netgen\Bundle\SiteBundle\Entity\NgUserSetting;
+use Netgen\Bundle\SiteBundle\Installer\TableCheck;
 
 /**
  * @extends \Doctrine\ORM\EntityRepository<\Netgen\Bundle\SiteBundle\Entity\NgUserSetting>
  */
 class NgUserSettingRepository extends EntityRepository
 {
+    /**
+     * Returns if the table exists. A project installed by an earlier version of the bundle may not have it.
+     */
+    public function hasTable(): bool
+    {
+        return TableCheck::exists($this->getEntityManager()->getConnection(), 'nguser_setting');
+    }
+
     /**
      * Returns if user specified by $userId is activated.
      */

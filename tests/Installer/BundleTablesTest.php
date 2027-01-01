@@ -11,10 +11,14 @@ use Ibexa\DoctrineSchema\Builder\SchemaBuilder;
 use Ibexa\DoctrineSchema\Importer\SchemaImporter;
 use Netgen\Bundle\SiteBundle\Command\CreateTablesCommand;
 use Netgen\Bundle\SiteBundle\Installer\BuildSchemaListener;
+use Netgen\Bundle\SiteBundle\Installer\TableStatements;
+use Netgen\Bundle\SiteBundle\Migration\CreateTablesMigration;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 
+use function count;
 use function sprintf;
 
 final class BundleTablesTest extends TestCase
@@ -63,6 +67,18 @@ final class BundleTablesTest extends TestCase
         $this->assertUsersGetTheirRow('ezuser_setting');
     }
 
+    public function testMigrationOfTheInstallerCreatesTheTable(): void
+    {
+        $this->connection->executeStatement('CREATE TABLE ibexa_user_setting (user_id INTEGER, is_enabled INTEGER)');
+        $this->connection->executeStatement('INSERT INTO ibexa_user_setting VALUES (10, 0), (15, 1)');
+
+        self::assertSame(2, $this->runMigration());
+        self::assertSame(15, (int) $this->connection->fetchOne('SELECT user_id FROM nguser_setting WHERE is_activated = 1'));
+        $this->assertTableWorks();
+
+        self::assertSame(0, $this->runMigration());
+    }
+
     public function testCommandLeavesAnExistingTableAlone(): void
     {
         $this->connection->executeStatement('CREATE TABLE nguser_setting (user_id INTEGER, is_activated INTEGER, note TEXT)');
@@ -70,6 +86,15 @@ final class BundleTablesTest extends TestCase
 
         self::assertStringContainsString('nguser_setting exists, nothing changed', $this->runCommand());
         self::assertSame('kept', $this->connection->fetchOne('SELECT note FROM nguser_setting WHERE user_id = 14'));
+    }
+
+    public function testSchemaFilterOfTheProjectHidesNoTable(): void
+    {
+        $this->connection->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => false);
+        $this->assertUsersGetTheirRow('ibexa_user_setting');
+
+        self::assertStringContainsString('nguser_setting exists, nothing changed', $this->runCommand());
+        self::assertSame(0, $this->runMigration());
     }
 
     private function assertUsersGetTheirRow(string $userTable): void
@@ -93,6 +118,17 @@ final class BundleTablesTest extends TestCase
         self::assertSame(0, (int) $this->connection->fetchOne('SELECT is_activated FROM nguser_setting WHERE user_id = 14'));
     }
 
+    private function runMigration(): int
+    {
+        $migration = new CreateTablesMigration($this->connection, new NullLogger());
+        $migration->up($this->connection->createSchemaManager()->introspectSchema());
+        foreach ($migration->getSql() as $query) {
+            $this->connection->executeStatement($query->getStatement());
+        }
+
+        return count($migration->getSql());
+    }
+
     /**
      * @param array<string, bool> $input
      */
@@ -101,7 +137,7 @@ final class BundleTablesTest extends TestCase
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getConnection')->willReturn($this->connection);
 
-        $tester = new CommandTester(new CreateTablesCommand($entityManager, new SchemaImporter(), self::SCHEMA));
+        $tester = new CommandTester(new CreateTablesCommand($entityManager, new TableStatements(new SchemaImporter(), self::SCHEMA)));
         self::assertSame(0, $tester->execute($input));
 
         return $tester->getDisplay();

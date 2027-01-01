@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Netgen\Bundle\SiteBundle\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Ibexa\Contracts\DoctrineSchema\SchemaImporterInterface;
+use Netgen\Bundle\SiteBundle\Installer\TableStatements;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -19,20 +19,14 @@ use function sprintf;
  */
 final class CreateTablesCommand extends Command
 {
-    /** Where the kernel keeps whether a user is enabled, the current name first */
-    private const USER_TABLES = ['ibexa_user_setting', 'ezuser_setting'];
-
     private EntityManagerInterface $entityManager;
 
-    private SchemaImporterInterface $schemaImporter;
+    private TableStatements $tableStatements;
 
-    private string $schemaPath;
-
-    public function __construct(EntityManagerInterface $entityManager, SchemaImporterInterface $schemaImporter, string $schemaPath)
+    public function __construct(EntityManagerInterface $entityManager, TableStatements $tableStatements)
     {
         $this->entityManager = $entityManager;
-        $this->schemaImporter = $schemaImporter;
-        $this->schemaPath = $schemaPath;
+        $this->tableStatements = $tableStatements;
 
         // Parent constructor call is mandatory for commands registered as services
         parent::__construct();
@@ -49,28 +43,13 @@ final class CreateTablesCommand extends Command
     {
         // The connection the entities of the bundle use
         $connection = $this->entityManager->getConnection();
-        $schemaManager = $connection->createSchemaManager();
         $dumpSql = $input->getOption('dump-sql') === true;
 
-        foreach ($this->schemaImporter->importFromFile($this->schemaPath)->getTables() as $table) {
-            $name = $table->getObjectName()->toString();
-            if ($schemaManager->tablesExist([$name])) {
+        foreach ($this->tableStatements->get($connection) as $name => $statements) {
+            if ($statements === []) {
                 $output->writeln(sprintf('<comment>%s exists, nothing changed</comment>', $name));
 
                 continue;
-            }
-
-            $statements = $connection->getDatabasePlatform()->getCreateTableSQL($table);
-            foreach (self::USER_TABLES as $userTable) {
-                if ($name === 'nguser_setting' && $schemaManager->tablesExist([$userTable])) {
-                    // What the bundle writes when an enabled user is created, for those created without the table
-                    $statements[] = sprintf(
-                        'INSERT INTO nguser_setting (user_id, is_activated) SELECT user_id, 1 FROM %s WHERE is_enabled = 1',
-                        $userTable,
-                    );
-
-                    break;
-                }
             }
 
             foreach ($statements as $statement) {

@@ -20,6 +20,12 @@ final class UserSettings extends NgUserSettingRepository
         private Storage $storage,
     ) {}
 
+    public function hasTable(): bool
+    {
+        // The first document creates the collection
+        return true;
+    }
+
     public function isUserActivated(int $userId): bool
     {
         $row = $this->storage->findOne(SiteCollections::USER_SETTINGS, ['user_id' => $userId]);

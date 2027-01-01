@@ -8,9 +8,15 @@ Table of the bundle
 -------------------
 
 `nguser_setting` holds which users have activated their account. The bundle writes to it whenever an enabled user is
-created. Every install type of `exponential:install` creates it.
+created. Every install type of `exponential:install` creates it, through a migration of the bundle.
 
-A project installed earlier may not have it. This creates it on MySQL, MariaDB, PostgreSQL and SQLite, can be repeated
+A project that was installed earlier, or that gets the bundle later, creates it with its next migrations:
+
+```bash
+php bin/console ibexa:doctrine:migrations:migrate
+```
+
+The following command creates only this table. It works on MySQL, MariaDB, PostgreSQL and SQLite, can be repeated
 and never changes a table that exists. When it creates the table, the enabled users the project already has get their row,
 also those whose creation ended in an error because the table was missing:
 
