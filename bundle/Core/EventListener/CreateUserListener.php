@@ -6,12 +6,15 @@ namespace Netgen\Bundle\SiteBundle\Core\EventListener;
 
 use Ibexa\Contracts\Core\Repository\Events\User\CreateUserEvent;
 use Netgen\Bundle\SiteBundle\Entity\Repository\NgUserSettingRepository;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class CreateUserListener implements EventSubscriberInterface
 {
     public function __construct(
         private NgUserSettingRepository $ngUserSettingRepository,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public static function getSubscribedEvents(): array
@@ -23,8 +26,21 @@ final class CreateUserListener implements EventSubscriberInterface
     {
         $user = $event->getUser();
 
-        if ($user->enabled) {
-            $this->ngUserSettingRepository->activateUser($user->id);
+        if (!$user->enabled) {
+            return;
         }
+
+        // The user is stored already, so a project installed without the table must not end with an error page here
+        if (!$this->ngUserSettingRepository->hasTable()) {
+            $this->logger->error(
+                'The table nguser_setting is missing, so the site does not remember that user {userId} is activated. '
+                . 'Create it with: php bin/console ngsite:database:create-tables',
+                ['userId' => $user->id],
+            );
+
+            return;
+        }
+
+        $this->ngUserSettingRepository->activateUser($user->id);
     }
 }
