@@ -41,8 +41,7 @@ services:
         class: Netgen\Bundle\SiteBundle\Command\CreateTablesCommand
         arguments:
             - "@doctrine.orm.entity_manager"
-            - '@Ibexa\Contracts\DoctrineSchema\SchemaImporterInterface'
-            - '@=service("kernel").locateResource("@NetgenSiteBundle/Resources/schema/schema.yaml")'
+            - "@ngsite.installer.table_statements"
         tags:
             - { name: console.command, command: 'ngsite:database:create-tables' }
 
