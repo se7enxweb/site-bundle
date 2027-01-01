@@ -13,9 +13,11 @@ use Netgen\Layouts\Block\DynamicParameters;
 use Netgen\Layouts\Parameters\Parameter;
 use Netgen\Layouts\Parameters\ParameterList;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RequiresMethod;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(BackgroundImagePlugin::class)]
+#[RequiresMethod(Block::class, 'fromArray')]
 final class BackgroundImagePluginTest extends TestCase
 {
     public function testNoImageWhenTheParameterIsEmpty(): void

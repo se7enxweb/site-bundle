@@ -12,6 +12,7 @@ use Netgen\Layouts\Parameters\ParameterType\ChoiceType;
 use Netgen\Layouts\Parameters\ParameterType\Compound\BooleanType as CompoundBooleanType;
 use Netgen\Layouts\Parameters\ParameterType\TextLineType;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RequiresMethod;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -20,6 +21,7 @@ use ReflectionClass;
  * value objects (public properties instead of the 1.x getters).
  */
 #[CoversClass(GenerateShowcaseCommand::class)]
+#[RequiresMethod(BlockDefinition::class, 'fromArray')]
 final class GenerateShowcaseCommandTest extends TestCase
 {
     public function testParameterCombinationsIncludeParametersNestedInCompoundParameters(): void

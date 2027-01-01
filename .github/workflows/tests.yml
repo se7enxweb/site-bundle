@@ -35,7 +35,7 @@ jobs:
           coverage: none
       - name: Keep the security check of Composer on
         run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
-      # The packages of Exponential Platform Layouts need PHP 8.4, no test uses them
+      # The packages of Exponential Platform Layouts need PHP 8.4, the tests that use them are skipped without them
       - name: Leave out what needs PHP 8.4
         if: matrix.php == '8.3'
         run: composer remove --dev --no-update netgen/layouts-standard netgen/layouts-ibexa

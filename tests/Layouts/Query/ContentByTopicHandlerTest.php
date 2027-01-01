@@ -10,10 +10,12 @@ use Netgen\Layouts\Parameters\Parameter;
 use Netgen\Layouts\Parameters\ParameterList;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RequiresMethod;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 #[CoversClass(ContentByTopicHandler::class)]
+#[RequiresMethod(Query::class, 'fromArray')]
 final class ContentByTopicHandlerTest extends TestCase
 {
     /**
