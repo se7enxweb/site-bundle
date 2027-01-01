@@ -53,6 +53,12 @@
         "phpstan/phpstan-doctrine": "^2.0",
         "monolog/monolog": "^3.10",
         "se7enxweb/rest": "^6.0.0.1",
+        "se7enxweb/design-engine": "^6.0.0.1",
+        "se7enxweb/http-cache": "^6.0.0.1",
+        "se7enxweb/notifications": "^6.0.0.1",
+        "se7enxweb/search": "^6.0.0.1",
+        "se7enxweb/twig-components": "^6.0.0.1",
+        "se7enxweb/user": "^6.0.0.1",
         "phpunit/phpunit": "^11.5 || ^12.0"
     },
     "replace": {
