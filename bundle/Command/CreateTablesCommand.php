@@ -6,6 +6,7 @@ namespace Netgen\Bundle\SiteBundle\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Ibexa\Contracts\DoctrineSchema\SchemaImporterInterface;
+use Netgen\Bundle\SiteBundle\Installer\TableCheck;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -49,12 +50,11 @@ final class CreateTablesCommand extends Command
     {
         // The connection the entities of the bundle use
         $connection = $this->entityManager->getConnection();
-        $schemaManager = $connection->getSchemaManager();
         $dumpSql = $input->getOption('dump-sql') === true;
 
         foreach ($this->schemaImporter->importFromFile($this->schemaPath)->getTables() as $table) {
             $name = $table->getName();
-            if ($schemaManager->tablesExist([$name])) {
+            if (TableCheck::exists($connection, $name)) {
                 $output->writeln(sprintf('<comment>%s exists, nothing changed</comment>', $name));
 
                 continue;
@@ -62,7 +62,7 @@ final class CreateTablesCommand extends Command
 
             $statements = $connection->getDatabasePlatform()->getCreateTableSQL($table);
             foreach (self::USER_TABLES as $userTable) {
-                if ($name === 'nguser_setting' && $schemaManager->tablesExist([$userTable])) {
+                if ($name === 'nguser_setting' && TableCheck::exists($connection, $userTable)) {
                     // What the bundle writes when an enabled user is created, for those created without the table
                     $statements[] = sprintf(
                         'INSERT INTO nguser_setting (user_id, is_activated) SELECT user_id, 1 FROM %s WHERE is_enabled = 1',

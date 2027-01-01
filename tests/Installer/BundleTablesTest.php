@@ -72,6 +72,14 @@ final class BundleTablesTest extends TestCase
         self::assertSame('kept', $this->connection->fetchOne('SELECT note FROM nguser_setting WHERE user_id = 14'));
     }
 
+    public function testSchemaFilterOfTheProjectHidesNoTable(): void
+    {
+        $this->connection->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => false);
+        $this->assertUsersGetTheirRow('ibexa_user_setting');
+
+        self::assertStringContainsString('nguser_setting exists, nothing changed', $this->runCommand());
+    }
+
     private function assertUsersGetTheirRow(string $userTable): void
     {
         $this->connection->executeStatement(sprintf('CREATE TABLE %s (user_id INTEGER, is_enabled INTEGER)', $userTable));
