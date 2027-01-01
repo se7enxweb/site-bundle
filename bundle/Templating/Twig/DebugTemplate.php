@@ -81,6 +81,26 @@ class DebugTemplate extends Template
         }
     }
 
+    public function getTemplateName(): string
+    {
+        return '';
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source('', '');
+    }
+
+    public function getDebugInfo(): array
+    {
+        return [];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        return [];
+    }
+
     /**
      * Returns everything the template gives out, in the right order.
      *
@@ -107,25 +127,5 @@ class DebugTemplate extends Template
 
             throw $t;
         }
-    }
-
-    public function getTemplateName(): string
-    {
-        return '';
-    }
-
-    public function getSourceContext(): Source
-    {
-        return new Source('', '');
-    }
-
-    public function getDebugInfo(): array
-    {
-        return [];
-    }
-
-    protected function doDisplay(array $context, array $blocks = []): iterable
-    {
-        return [];
     }
 }
