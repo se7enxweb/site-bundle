@@ -113,6 +113,50 @@ services:
             - "@translator"
             - "@event_dispatcher"
 
+    ngsite.controller.view_modal:
+        class: Netgen\Bundle\SiteBundle\Controller\ViewModal
+        public: true
+        parent: ngsite.controller.base
+        arguments:
+            - "@ngsite.info_collection.content_loader"
+            - "@ngsite.info_collection.content_renderer"
+
+    ngsite.controller.info_collection.ajax_submit:
+        class: Netgen\Bundle\SiteBundle\Controller\InfoCollection\AjaxSubmit
+        public: true
+        parent: ngsite.controller.base
+        arguments:
+            - "@ngsite.info_collection.content_loader"
+            - "@ngsite.info_collection.content_renderer"
+
+    ngsite.controller.info_collection.view_modal:
+        class: Netgen\Bundle\SiteBundle\Controller\InfoCollection\ViewModal
+        public: true
+        parent: ngsite.controller.base
+        arguments:
+            - "@ngsite.info_collection.content_loader"
+            - "@ngsite.info_collection.content_renderer"
+            - "@ngsite.info_collection.referer_resolver"
+
+    ngsite.info_collection.content_loader:
+        class: Netgen\Bundle\SiteBundle\InfoCollection\ContentLoader
+        arguments:
+            - "@netgen.ezplatform_site.load_service"
+            - "%ngsite.info_collection.available%"
+
+    ngsite.info_collection.content_renderer:
+        class: Netgen\Bundle\SiteBundle\InfoCollection\ContentRenderer
+        arguments:
+            - "@netgen.ezplatform_site.view_builder.content"
+            - "@netgen.ezplatform_site.view_renderer"
+
+    ngsite.info_collection.referer_resolver:
+        class: Netgen\Bundle\SiteBundle\InfoCollection\RefererResolver
+        arguments:
+            - "@request_stack"
+            - "@router"
+            - "@ezpublish.api.service.location"
+
     ngsite.controller.user.register:
         class: Netgen\Bundle\SiteBundle\Controller\User\Register
         public: true

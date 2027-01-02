@@ -33,6 +33,30 @@ ngsite_content_search:
     path: /content/search
     controller: ngsite.controller.search
 
+ngsite_view_modal:
+    path: /view-modal/{contentId}
+    controller: ngsite.controller.view_modal
+    methods: [GET]
+    requirements:
+        contentId: '\d+'
+
+ngsite_info_collection_view_modal:
+    path: /info-collection/view-modal/{formContentId}/{refererLocationId}
+    controller: ngsite.controller.info_collection.view_modal
+    methods: [GET]
+    requirements:
+        formContentId: '\d+'
+        refererLocationId: '\d+'
+    defaults:
+        refererLocationId: ~
+
+ngsite_info_collection_ajax_submit:
+    path: /info-collection/ajax-submit/{formContentId}
+    controller: ngsite.controller.info_collection.ajax_submit
+    methods: [POST]
+    requirements:
+        formContentId: '\d+'
+
 # Rewire eZ Platform built in routes to Netgen variants
 
 ezplatform.user.register:
