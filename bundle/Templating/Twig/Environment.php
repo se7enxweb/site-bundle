@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\Templating\Twig;
 
-use ReflectionMethod;
 use Twig\Environment as BaseEnvironment;
 use Twig\Source;
-use Twig\Template;
 
 use function sprintf;
 use function str_replace;
@@ -22,16 +20,11 @@ final class Environment extends BaseEnvironment
             return $compiledSource;
         }
 
-        $className = DebugTemplate::class;
-        // Twig before 3.12 declares getTemplateName() without a return type. Ask Twig itself instead of the
-        // installed version: se7enxweb/twig replaces twig/twig, whose version may then be unknown or a branch name.
-        if (!(new ReflectionMethod(Template::class, 'getTemplateName'))->hasReturnType()) {
-            $className = LegacyDebugTemplate::class;
-        }
-
+        // A compiled template brings every method that Twig asks for, with the return types of the installed Twig.
+        // The base class declares none of them, so it fits every version, whatever package Twig comes from.
         return str_replace(
             ' extends Template',
-            sprintf(' extends %s', $className),
+            sprintf(' extends %s', BaseDebugTemplate::class),
             $compiledSource,
         );
     }
