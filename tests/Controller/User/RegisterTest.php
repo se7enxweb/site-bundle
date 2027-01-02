@@ -104,7 +104,7 @@ final class RegisterTest extends TestCase
     {
         $formFactory = self::createStub(FormFactoryInterface::class);
         $formFactory->method('create')->willReturnCallback(
-            function (string $type, mixed $data): FormInterface {
+            static function (string $type, mixed $data): FormInterface {
                 $data->payload->login = 'visitor';
                 $data->payload->email = 'visitor@example.com';
                 $data->payload->password = 'Trial-Password-2027';

@@ -139,7 +139,7 @@ final class UpdatePublishDateCommand extends Command
                     $dateFieldValue instanceof DateValue => $dateFieldValue->date,
                     default => throw new RuntimeException(
                         sprintf(
-                            'Field "%s" is of wrong type, ezdatetime or ezdate expected.',
+                            'Field "%s" is of wrong type, ibexa_datetime or ibexa_date expected.',
                             $fieldDefIdentifier,
                         ),
                     ),
