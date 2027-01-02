@@ -37,8 +37,8 @@ parameters:
     ngsite.default.mail.admin_email: ~
     ngsite.default.mail.admin_name: ~
 
-    ngsite.default.newsletter.sender_email: 'test@netgen.io'
-    ngsite.default.newsletter.recipient_email: 'test@netgen.io'
+    ngsite.default.newsletter.sender_email: 'sender@example.com'
+    ngsite.default.newsletter.recipient_email: 'recipient@example.com'
 
     ngsite.default.info_collection.mailer_lite.api_key: '%env(MAILER_LITE_API_KEY)%'
 
