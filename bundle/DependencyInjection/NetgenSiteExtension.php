@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\DependencyInjection;
 
+use Netgen\Bundle\InformationCollectionBundle\NetgenInformationCollectionBundle;
 use Netgen\Bundle\LayoutsBundle\NetgenLayoutsBundle;
+use Netgen\InformationCollection\Core\Factory\UploadedFiles;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -35,6 +37,16 @@ class NetgenSiteExtension extends Extension implements PrependExtensionInterface
 
         if (in_array(NetgenLayoutsBundle::class, $activatedBundles, true)) {
             $loader->load('layouts/services.yaml');
+        }
+
+        // Before version 2.0.5, which brought the class UploadedFiles, the information collection bundle could not
+        // finish sending a form. With such a version no form is shown.
+        $hasForms = in_array(NetgenInformationCollectionBundle::class, $activatedBundles, true)
+            && class_exists(UploadedFiles::class);
+        $container->setParameter('ngsite.info_collection.available', $hasForms);
+
+        if ($hasForms) {
+            $loader->load('info_collection.yaml');
         }
 
         if ($container->getParameter('kernel.debug')) {

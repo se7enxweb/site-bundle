@@ -1,0 +1,14 @@
+# Loaded when the information collection bundle is active
+services:
+    ngsite.controller.info_collection.proxy_form_handler:
+        class: Netgen\Bundle\SiteBundle\Controller\InfoCollection\ProxyFormHandler
+        public: true
+        parent: ngsite.controller.base
+        arguments:
+            - "@request_stack"
+            - "@netgen_information_collection.captcha.service"
+            - "@form.factory"
+            - "@ezpublish.api.service.content_type"
+            - "@event_dispatcher"
+            - "@ngsite.info_collection.referer_resolver"
+            - "@?logger"
