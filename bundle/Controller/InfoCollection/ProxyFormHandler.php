@@ -16,6 +16,7 @@ use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use RuntimeException;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -97,11 +98,14 @@ final class ProxyFormHandler extends Controller
             $event = new InformationCollected($form->getData(), [], ['form' => $form]);
             $this->eventDispatcher->dispatch($event, Events::INFORMATION_COLLECTED);
 
-            $isCollected = true;
-        }
-
-        if ($formSubmitted && !$form->isValid()) {
-            $this->logger->critical((string) $form->getErrors(true, false));
+            // An action adds an error when something of the visitor was lost, such as a file that could not be sent
+            $isCollected = $form->isValid();
+        } elseif ($formSubmitted && !$form->isValid()) {
+            // Only the names of the fields: what the visitor has typed stays out of the log
+            $this->logger->info('A form was not accepted: fields are missing or not valid.', [
+                'content' => $location->innerLocation->contentId,
+                'fields' => $this->getInvalidFields($form),
+            ]);
         }
 
         if ($formSubmitted && !$validCaptcha) {
@@ -114,5 +118,21 @@ final class ProxyFormHandler extends Controller
             'is_collected' => $isCollected,
             'form' => $form->createView(),
         ];
+    }
+
+    /**
+     * @return string[]
+     */
+    private function getInvalidFields(FormInterface $form): array
+    {
+        $names = [];
+
+        foreach ($form->all() as $field) {
+            if ($field->isSubmitted() && !$field->isValid()) {
+                $names[] = $field->getName();
+            }
+        }
+
+        return $names;
     }
 }
