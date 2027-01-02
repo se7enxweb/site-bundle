@@ -132,7 +132,7 @@ final class GenerateImageVariationsCommand extends Command
     private function generateVariations(Content $content, array $variations, array $fields): void
     {
         foreach ($content->getFields() as $field) {
-            if ($field->fieldTypeIdentifier !== 'ezimage') {
+            if ($field->fieldTypeIdentifier !== 'ibexa_image') {
                 continue;
             }
 
