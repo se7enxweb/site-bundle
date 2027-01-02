@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Netgen\Bundle\SiteBundle\Templating\Twig;
 
-use Composer\InstalledVersions;
 use Twig\Environment as BaseEnvironment;
 use Twig\Source;
 
 use function sprintf;
 use function str_replace;
-use function version_compare;
 
 final class Environment extends BaseEnvironment
 {
@@ -22,14 +20,11 @@ final class Environment extends BaseEnvironment
             return $compiledSource;
         }
 
-        $className = DebugTemplate::class;
-        if (version_compare(InstalledVersions::getVersion('twig/twig') ?? '', '3.12.0', '<')) {
-            $className = LegacyDebugTemplate::class;
-        }
-
+        // A compiled template brings every method that Twig asks for, with the return types of the installed Twig.
+        // The base class declares none of them, so it fits every version, whatever package Twig comes from.
         return str_replace(
             ' extends Template',
-            sprintf(' extends %s', $className),
+            sprintf(' extends %s', BaseDebugTemplate::class),
             $compiledSource,
         );
     }
