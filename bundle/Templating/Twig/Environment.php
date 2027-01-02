@@ -20,9 +20,11 @@ final class Environment extends BaseEnvironment
             return $compiledSource;
         }
 
+        // A compiled template brings every method that Twig asks for, with the return types of the installed Twig.
+        // The base class declares none of them, so it fits every version, whatever package Twig comes from.
         return str_replace(
             ' extends Template',
-            sprintf(' extends %s', DebugTemplate::class),
+            sprintf(' extends %s', BaseDebugTemplate::class),
             $compiledSource,
         );
     }
